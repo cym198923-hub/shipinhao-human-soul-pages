@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 0001 · 好莱坞百年人性骨架 × 视频号原生转译（10 分钟速学课）</title>
+  <style>
+/* ==========================================================================
+   Apple 0.01% Minimalist + Tufte Course Design System (Shared Asset)
+   Mobile-first (390x844), offline-safe, WCAG-compliant rem typography & print
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-card: #f5f5f7;
+  --bg-elevated: #fbfbfd;
+  --ink-primary: #1d1d1f;
+  --ink-body: #424245;
+  --ink-muted: #6e6e73;
+  --border-hairline: #e5e5ea;
+  --border-strong: #d2d2d7;
+  --accent: #0071e3;
+  --accent-indigo: #5e5ce6;
+  --accent-soft: #eef5ff;
+  --danger-ink: #d70015;
+  --danger-bg: #fff2f2;
+  --danger-border: #ffd1d5;
+  --pass-ink: #1e8e3e;
+  --pass-bg: #f0faf2;
+  --pass-border: #c5e8ce;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  container-type: scroll-state;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-align: start;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Compact top bar (< 12% viewport height), hides gently on scroll down */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--border-hairline);
+  transition: transform 0.25s ease;
+}
+
+@container scroll-state((scrolled: bottom) and (scrollable: top)) {
+  .top-bar {
+    transform: translateY(-100%);
+  }
+}
+
+.top-bar.is-hidden:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+.top-bar:focus-within {
+  transform: none;
+}
+
+.top-bar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0.65rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand-tag {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-indigo));
+  flex-shrink: 0;
+}
+
+.top-links {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  min-block-size: 2rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-pill:hover {
+  background: #dfeeff;
+}
+
+.progress-strip {
+  height: 3px;
+  width: 100%;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-indigo));
+  transition: width 0.35s ease;
+}
+
+/* Main reading column */
+.page-shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1.1rem 4.5rem;
+}
+
+:target {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Typography */
+h1, h2, h3 {
+  color: var(--ink-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-wrap: balance;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+}
+
+h3 {
+  font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.2rem);
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+p {
+  margin: 0 0 0.9rem;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* Hero & Kicker */
+.hero {
+  padding: 1rem 0 1.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 1.75rem;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.hero-lead {
+  font-size: 1.0625rem;
+  color: var(--ink-body);
+  line-height: 1.6;
+  margin-bottom: 1.15rem;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.meta-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+}
+
+/* Cards & Sections */
+.section-block {
+  margin-bottom: 2.25rem;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.card-white {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-subtle);
+  margin-bottom: 1rem;
+}
+
+.callout {
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  margin: 1rem 0;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+}
+
+.callout-accent {
+  background: var(--accent-soft);
+  border-color: #cde3ff;
+  color: var(--ink-primary);
+}
+
+.callout-danger {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--ink-primary);
+}
+
+.callout-pass {
+  background: var(--pass-bg);
+  border-color: var(--pass-border);
+  color: var(--ink-primary);
+}
+
+/* Visual Diagram Container */
+.diagram-frame {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  margin: 1rem 0 1.25rem;
+  overflow: hidden;
+}
+
+.diagram-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.diagram-caption {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  margin-top: 0.7rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-hairline);
+  margin-bottom: 0;
+}
+
+/* Segmented Switch (X Shell vs WeChat Channels Soul) */
+.segment-control {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.35rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.segment-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.6rem 0.75rem;
+  min-block-size: 2.6rem;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.segment-btn[aria-pressed="true"] {
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Comparison Grid */
+.bone-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.bone-item {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.05rem;
+}
+
+.bone-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.bone-title {
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-size: 1rem;
+}
+
+.bone-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--ink-muted);
+}
+
+.bone-badge-blue {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.bone-badge-red {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+.bone-why {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.55rem;
+}
+
+.bone-mode {
+  font-size: 0.9375rem;
+  color: var(--ink-primary);
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  margin: 0;
+}
+
+.bone-mode[data-mode="x"] {
+  border-left: 3px solid var(--ink-muted);
+}
+
+.bone-mode[data-mode="wx"] {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Quiz Module (Equal-length options, thumb-friendly) */
+.quiz-card {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  margin-bottom: 1.15rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.quiz-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.quiz-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.quiz-scenario {
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.95rem;
+  font-size: 0.9375rem;
+  color: var(--ink-primary);
+  margin-bottom: 0.9rem;
+  border-left: 3px solid var(--border-strong);
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.quiz-opt {
+  appearance: none;
+  width: 100%;
+  text-align: start;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  min-block-size: 3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  transition: border-color 0.18s, background 0.18s, transform 0.12s;
+}
+
+.quiz-opt:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: #f8fbff;
+}
+
+.quiz-opt:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.opt-key {
+  flex-shrink: 0;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.05rem;
+}
+
+.quiz-opt.is-correct {
+  background: var(--pass-bg);
+  border-color: var(--pass-ink);
+}
+
+.quiz-opt.is-correct .opt-key {
+  background: var(--pass-ink);
+  color: #ffffff;
+}
+
+.quiz-opt.is-wrong {
+  background: var(--danger-bg);
+  border-color: var(--danger-ink);
+}
+
+.quiz-opt.is-wrong .opt-key {
+  background: var(--danger-ink);
+  color: #ffffff;
+}
+
+.quiz-feedback {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  display: none;
+}
+
+.quiz-feedback.show {
+  display: block;
+}
+
+.quiz-feedback.fb-pass {
+  background: var(--pass-bg);
+  border: 1px solid var(--pass-border);
+  color: var(--ink-primary);
+}
+
+.quiz-feedback.fb-fail {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--ink-primary);
+}
+
+/* Surgery Sandbox Simulator */
+.sandbox-box {
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.trust-bar-wrap {
+  margin-bottom: 1rem;
+}
+
+.trust-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.trust-score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--danger-ink);
+}
+
+.trust-score.is-mid {
+  color: var(--accent);
+}
+
+.trust-score.is-high {
+  color: var(--pass-ink);
+}
+
+.trust-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+
+.trust-fill {
+  height: 100%;
+  width: 18%;
+  border-radius: 999px;
+  background: var(--danger-ink);
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.viewer-thought {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.875rem;
+  color: var(--ink-primary);
+  margin-bottom: 1rem;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.viewer-thought.is-mid {
+  background: var(--accent-soft);
+  border-color: #cde3ff;
+}
+
+.viewer-thought.is-high {
+  background: var(--pass-bg);
+  border-color: var(--pass-border);
+}
+
+.script-stage {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--ink-primary);
+}
+
+.script-line {
+  margin: 0 0 0.45rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 8px;
+  transition: background 0.25s;
+}
+
+.script-line:last-child {
+  margin-bottom: 0;
+}
+
+.script-line.is-upgraded {
+  background: #ffffff;
+  border-left: 3px solid var(--pass-ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.cut-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cut-btn {
+  appearance: none;
+  font-family: inherit;
+  text-align: start;
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  min-block-size: 2.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+  font-weight: 500;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.cut-btn:hover {
+  border-color: var(--accent);
+}
+
+.cut-btn[aria-pressed="true"] {
+  background: var(--pass-bg);
+  border-color: var(--pass-ink);
+  color: var(--pass-ink);
+  font-weight: 600;
+}
+
+.cut-pill {
+  font-size: 0.75rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.cut-btn[aria-pressed="true"] .cut-pill {
+  background: var(--pass-ink);
+  color: #ffffff;
+}
+
+/* Native Details Accordion (Modern Web Guidance compliant) */
+.accordion details {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  margin-bottom: 0.65rem;
+  overflow: hidden;
+}
+
+.accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary::before {
+  content: "";
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  flex-shrink: 0;
+  border-right: 2px solid var(--ink-muted);
+  border-bottom: 2px solid var(--ink-muted);
+  transform: rotate(-45deg);
+  margin-right: 0.15rem;
+}
+
+.accordion details[open] > summary::before {
+  transform: rotate(45deg);
+  border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .accordion summary::before {
+    transition: transform 0.2s ease;
+  }
+}
+
+.details-body {
+  padding: 0 1rem 1rem 2.15rem;
+  font-size: 0.92rem;
+  color: var(--ink-body);
+}
+
+/* Action Buttons & Inputs */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.7rem 1.25rem;
+  min-block-size: 2.75rem;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  transition: opacity 0.18s, background 0.18s, border-color 0.18s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  border-color: var(--border-hairline);
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+}
+
+.text-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  margin-bottom: 0.7rem;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Receipt Modal Overlay (WeChat long-press friendly) */
+.receipt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(29, 29, 31, 0.72);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.receipt-overlay.show {
+  display: flex;
+}
+
+.receipt-sheet {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.receipt-sheet img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-hairline);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+/* Tables for Cheatsheet */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  margin: 0.85rem 0 1.25rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  background: var(--bg-canvas);
+}
+
+th, td {
+  padding: 0.7rem 0.8rem;
+  text-align: start;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Checklist styling */
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.check-list li {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  font-size: 0.93rem;
+}
+
+.check-num {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 7px;
+  background: var(--ink-primary);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.08rem;
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink-primary);
+  color: #ffffff;
+  font-size: 0.875rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.footer-note {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* Print Stylesheet (Clean 1-page A4 Cheatsheet & Full Lesson Archive) */
+@media print {
+  .top-bar, .no-print, .toast, .receipt-overlay {
+    display: none !important;
+  }
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+    background: #ffffff;
+    color: #000000;
+  }
+  .page-shell {
+    max-width: 100%;
+    padding: 0;
+  }
+  .card, .card-white, .quiz-card, .bone-item {
+    box-shadow: none;
+    break-inside: avoid;
+    border-color: #cccccc;
+  }
+  details::details-content {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-tag">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Lesson 0001 · 视频号人性骨架</span>
+      </div>
+      <nav class="top-links" aria-label="课程导航">
+        <a class="nav-pill" href="./cheatsheet.html">一页速查卡</a>
+        <a class="nav-pill" href="#sandbox">手术沙盘</a>
+      </nav>
+    </div>
+    <div class="progress-strip" aria-hidden="true">
+      <div class="progress-fill" id="overall-progress"></div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- HERO -->
+    <section class="hero">
+      <span class="kicker">10 分钟肌肉记忆速学 · 去壳留魂</span>
+      <h1>好莱坞百年人性灵魂，怎么直接变成视频号的参与感与到店率？</h1>
+      <p class="hero-lead">
+        完美端着的老板是<strong>交易对手</strong>，观众只会防备划走；唯有露出<strong>小善举、真戒心、真代价</strong>的活人，观众才会把你当<strong>自己人</strong>——主动在评论区支招、转发给闺蜜帮推、零内疚走进门店。
+      </p>
+      <div class="meta-row">
+        <span class="meta-chip">预计耗时：10 分钟</span>
+        <span class="meta-chip">核心实战：5 关先考后看 + 5 刀实时沙盘</span>
+        <span class="meta-chip">适用战场：天和里生活馆 · 视频号实拍</span>
+      </div>
+    </section>
+
+    <!-- SECTION 1: VISUAL BONE MAP -->
+    <section class="section-block" id="soul-map">
+      <span class="section-label">01 · 1 分钟看透底层骨架</span>
+      <h2>35 秒视频号人性过山车（丹·哈蒙 8 步圈 × 视频号 4 拍）</h2>
+      <p>
+        不用拍 2 小时电影——把好莱坞 100 年验证的「预期 → 鸿沟 → 代价 → 改变」压缩进 35 秒实拍，每一秒都只干一件事：<strong>把防广告的陌生人，拉成站在你这边的自己人。</strong>
+      </p>
+
+      <div class="diagram-frame">
+        <svg viewBox="0 0 680 315" role="img" aria-label="35秒视频号人性情绪过山车：0到5秒救猫咪微动作，5到14秒拒绝召唤与但是转折，14到24秒第6步付出代价与谷底，24到35秒嘴替收口与零内疚借口">
+          <defs>
+            <linearGradient id="curveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0071e3" />
+              <stop offset="52%" stop-color="#d70015" />
+              <stop offset="100%" stop-color="#1e8e3e" />
+            </linearGradient>
+          </defs>
+
+          <!-- Background phase bands -->
+          <rect x="20" y="24" width="145" height="228" rx="12" fill="#eef5ff" />
+          <rect x="175" y="24" width="160" height="228" rx="12" fill="#f5f5f7" />
+          <rect x="345" y="24" width="165" height="228" rx="12" fill="#fff2f2" />
+          <rect x="520" y="24" width="140" height="228" rx="12" fill="#f0faf2" />
+
+          <!-- Phase titles -->
+          <text x="92" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#0071e3">0–5 秒 · 第1拍</text>
+          <text x="255" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1d1d1f">5–14 秒 · 第2拍</text>
+          <text x="427" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#d70015">14–24 秒 · 第3拍</text>
+          <text x="590" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1e8e3e">24–35 秒 · 第4拍</text>
+
+          <!-- Baseline -->
+          <line x1="32" y1="158" x2="648" y2="158" stroke="#d2d2d7" stroke-width="1.5" stroke-dasharray="5 5" />
+
+          <!-- Emotion & Trust Curve -->
+          <path d="M 40 162 C 85 110, 120 96, 175 114 C 235 132, 275 110, 325 148 C 375 186, 405 224, 445 218 C 495 210, 535 122, 636 86"
+                fill="none" stroke="url(#curveGrad)" stroke-width="4.5" stroke-linecap="round" />
+
+          <!-- 4 Key Nodes -->
+          <circle cx="92" cy="116" r="7" fill="#0071e3" stroke="#ffffff" stroke-width="2.5" />
+          <circle cx="255" cy="122" r="7" fill="#1d1d1f" stroke="#ffffff" stroke-width="2.5" />
+          <circle cx="435" cy="218" r="8" fill="#d70015" stroke="#ffffff" stroke-width="2.5" />
+          <circle cx="592" cy="100" r="7" fill="#1e8e3e" stroke="#ffffff" stroke-width="2.5" />
+
+          <!-- Node labels -->
+          <text x="92" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d1d1f">救猫咪微动作</text>
+          <text x="92" y="192" text-anchor="middle" font-size="11.5" fill="#424245">递温水 / 劝少买</text>
+          <text x="92" y="210" text-anchor="middle" font-size="11.5" fill="#424245">答出马梅特 3 问</text>
+          <text x="92" y="232" text-anchor="middle" font-size="11" font-weight="600" fill="#0071e3">3 秒完成站队</text>
+
+          <text x="255" y="96" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d1d1f">拒绝召唤+但是</text>
+          <text x="255" y="192" text-anchor="middle" font-size="11.5" fill="#424245">先吐进门戒心怕办卡</text>
+          <text x="255" y="210" text-anchor="middle" font-size="11.5" fill="#424245">砍“然后”换因果反转</text>
+          <text x="255" y="232" text-anchor="middle" font-size="11" font-weight="600" fill="#424245">瞬间卸掉广告防备</text>
+
+          <text x="427" y="102" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d70015">第6步·付出代价</text>
+          <text x="427" y="122" text-anchor="middle" font-size="11.5" fill="#424245">房租贵 / 硬推客跑光</text>
+          <text x="427" y="140" text-anchor="middle" font-size="11.5" fill="#424245">差点扛不住才改规矩</text>
+          <text x="427" y="242" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d70015">最核心参与帮忙开关</text>
+
+          <text x="590" y="74" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e8e3e">嘴替+零内疚</text>
+          <text x="590" y="192" text-anchor="middle" font-size="11.5" fill="#424245">体面大白话真收口</text>
+          <text x="590" y="210" text-anchor="middle" font-size="11.5" fill="#424245">不买也能进店歇会儿</text>
+          <text x="590" y="232" text-anchor="middle" font-size="11" font-weight="600" fill="#1e8e3e">熟人圈放心转发</text>
+
+          <!-- Bottom bar -->
+          <text x="340" y="290" text-anchor="middle" font-size="12" font-weight="600" fill="#6e6e73">铁律：写前只定 1 条因果主线 → 初稿关框纯口语 → 拍前拿这 4 拍当剪刀修稿</text>
+        </svg>
+        <p class="diagram-caption">
+          图解要点：绝大多数商家拍到第 2 拍就急着夸产品好（直接跳过红色第 3 拍「付出代价」），观众 0.5 秒就判定你在吹牛。敢亮真代价，才是让人从旁观者变成帮手的胜负手。
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SHELL TRANSLATOR -->
+    <section class="section-block" id="translator">
+      <span class="section-label">02 · 1 分钟「去壳留魂」转译器</span>
+      <h2>同一根人性骨头：X 怎么玩 vs 视频号怎么用</h2>
+      <p>点击下方开关切换，亲眼看清什么叫<strong>保留 100% 底层骨肉、彻底换掉平台表壳</strong>：</p>
+
+      <div class="segment-control" role="group" aria-label="平台表达切换">
+        <button type="button" class="segment-btn" data-shell-switch="wx" aria-pressed="true">视频号熟人圈原生版（我们用）</button>
+        <button type="button" class="segment-btn" data-shell-switch="x" aria-pressed="false">X 平台长文表壳（舍弃外壳）</button>
+      </div>
+
+      <div class="bone-grid">
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">1. 救猫咪（Save the Cat）</span>
+            <span class="bone-badge bone-badge-blue">0–5 秒定阵营</span>
+          </div>
+          <p class="bone-why">底层原理：人不会帮陌生商家，但本能会护着先不图回报善待别人的活人。</p>
+          <p class="bone-mode" data-mode="wx"><strong>视频号拍法：</strong>开场不喊“大家好”，直接手部特写——递温水、劝客人把买多的 2 样放回货架、蹲下帮调裙摆。熟人圈 3 秒判你“是实在人”。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>X 平台表壳：</strong>开头扔重口味反常识金句（如挑衅性比喻）+ 宣称免费公开百万流量底牌，靠冲突抢公域停留。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">2. 拒绝召唤（Refusal of the Call）</span>
+            <span class="bone-badge">专治广告感</span>
+          </div>
+          <p class="bone-why">底层原理：主角越先承认犹豫、防备或犯懒，观众大脑越触发镜像共情。</p>
+          <p class="bone-mode" data-mode="wx"><strong>视频号拍法：</strong>替观众先说出戒心——“她坐下连水都不敢喝，生怕十分钟就被按着办卡”；“刚开始我自己都怀疑，不推销在观音桥怎么活”。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>X 平台表壳：</strong>文字自述“当初根本不信编剧套路、懒得用框架，直到被数据打脸才回头研究”。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">3. 第 6 步付出代价 / 75% 谷底</span>
+            <span class="bone-badge bone-badge-red">参与帮助总开关</span>
+          </div>
+          <p class="bone-why">底层原理：没人会帮一路躺赢的大师，人人都会帮真扛代价、死磕不骗人的实干者。</p>
+          <p class="bone-mode" data-mode="wx"><strong>视频号拍法：</strong>体面亮真底裤（绝不哭穷卖惨）——“观音桥房租不便宜，以前硬推的客买完一次再也不来，差点扛不住才把规矩全改了。”</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>X 平台表壳：</strong>自曝 200 万爆文被 AI 质检机拦出 23 处违规、改稿 10 版的挫败过程。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">4. 马梅特 3 问 + 砍“然后”</span>
+            <span class="bone-badge">防划走剪刀</span>
+          </div>
+          <p class="bone-why">底层原理：答不出「谁要什么 / 拿不到会怎样 / 为什么是现在」的镜头必划走；段间禁“然后”。</p>
+          <p class="bone-mode" data-mode="wx"><strong>视频号拍法：</strong>前 3 秒亮清具体人+此刻痛点；每 5 秒切景别，把“然后做香锤、然后喝茶”改成“本来以为……偏偏/结果……”。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>X 平台表壳：</strong>5,000 字长文每 800 字插一句“你可能会说”，并在 50% 中点自我推翻拉出认知鸿沟。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">5. 归来改变 × 微信暗社交嘴替</span>
+            <span class="bone-badge bone-badge-blue">零冒犯转发</span>
+          </div>
+          <p class="bone-why">底层原理：点赞是观众和内容的关系，转发是观众 A 和亲友 B 的关系——必须让 A 转发显得体面仗义。</p>
+          <p class="bone-mode" data-mode="wx"><strong>视频号拍法：</strong>落回具体身体真感受 + 给零内疚进门小借口（“逛累了进来喝杯温水坐会儿，不买东西也欢迎”），静默铭牌收尾，不催赞。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>X 平台表壳：</strong>结尾揭晓文章实验闭环，故意扣住“下篇发提示词和清单”逼读者点击收藏关注。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 5-ROUND TEST-FIRST SLAP QUIZ -->
+    <section class="section-block" id="quiz">
+      <span class="section-label">03 · 4 分钟「先考后看」打脸闯关</span>
+      <h2>看懂不算学会——大拇指连过 5 关实战刀法</h2>
+      <p>
+        每题 3 个选项字数几乎完全一致，没有格式提示。凭第一直觉点选，立刻验收你有没有真正避开“端着拍广告”的本能陷阱。
+      </p>
+      <div class="callout callout-accent" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <span id="quiz-score-summary" style="font-weight:600;font-size:0.9rem;">已完成 0/5 题 · 首答命中 0 题</span>
+        <button type="button" class="btn btn-secondary" id="reset-quizzes-btn" style="padding:0.4rem 0.9rem;min-block-size:2.1rem;font-size:0.82rem;">重置重考</button>
+      </div>
+
+      <!-- Q1 (Correct: B) -->
+      <article class="quiz-card" data-qid="q1" data-correct="1"
+        data-fb-pass="这就是教科书级「救猫咪微动作」：前 5 秒不靠嘴夸，先靠一个反常识、替客人省钱的小动作瞬间完成阵营站队，观众立刻想看接下来发生了什么。"
+        data-fb-fail="观众第 2 秒必划走！扫空环境或老板微笑问好，在熟人圈大脑里直接贴上「商家广告」标签。正确选 B：前 5 秒先给「劝客少买 + 递温水」的救猫咪微动作。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 1 关 · 救猫咪开场</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          <strong>天和里实拍现场：</strong>明天上午拍 A 动线（进门不推销），前 5 秒镜头应该怎么起头？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>镜头匀速扫过奶白墙面实木茶台，展示整洁高级的生活馆氛围。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>镜头特写亲手把客人挑好的两样货放回货架，顺手推过一杯温水。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>老板面带微笑直视镜头热情问好，介绍本周草本香锤团购活动价。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Q2 (Correct: A) -->
+      <article class="quiz-card" data-qid="q2" data-correct="0"
+        data-fb-pass="精准踩中「拒绝召唤」！把消费者推门时藏在心里的防备（怕坐下就被推卡）替她先说出来，广告感一秒清零，观众大脑瞬间共振：这不就是我吗！"
+        data-fb-fail="典型的「一路向上吹牛感」！B 和 C 都跳过了顾客真实的犹豫与戒心，熟人圈一眼觉得像托儿。正确选 A：先补「拒绝召唤」，敢把对方刚进门的防备演出来。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 2 关 · 拒绝召唤破广告感</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          <strong>真实客群转化：</strong>要讲一位现在三四天来一次的做脸回头客，第 6 秒接哪句最像真人真事？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>她刚进门连水都不敢喝，生怕坐下十分钟就被按着办几千块的卡。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>她一进门就夸我们家磁场太舒服，直接办了季卡并推荐给好闺蜜。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>我们做脸全程采用有机植物护理，手法温和专业回头率特别的高。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Q3 (Correct: C) -->
+      <article class="quiz-card" data-qid="q3" data-correct="2"
+        data-fb-pass="这就是触发大家「参与帮忙」的总开关——丹·哈蒙第 6 步「付出代价」！不哭穷卖惨，而是体面晒出房租压力和硬推跑客的真实教训，大家自然把你当实干自己人。"
+        data-fb-fail="A 是空泛成功学鸡汤（没人想帮完美导师），B 是低唤醒卖惨乞讨（Berger 实证倒扣 16% 转发）。正确选 C：体面晒出真实房租压力与踩坑代价，激起自己人护航心！">
+        <div class="quiz-header">
+          <span class="quiz-num">第 3 关 · 第 6 步付出代价</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          <strong>激发大家参与帮忙：</strong>刚讲完“劝客人别乱买东西”，紧接哪句话最能逼出评论区支招和老客带朋友？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>只要服务用心真诚待客，门店很快就会步入正轨实现轻松的盈利。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>最近经济实在太差太难熬了，请刷到的好心朋友多点赞支持一下。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>观音桥房租真不便宜，以前硬推客跑光差点扛不住才咬牙改规矩。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Q4 (Correct: B) -->
+      <article class="quiz-card" data-qid="q4" data-correct="1"
+        data-fb-pass="一刀砍光「然后」流水账！用「本来想窝沙发（预期）→ 偏偏越刷越累（但是/鸿沟）→ 来敲个香锤（所以/动作）」瞬间答出马梅特 3 问里的当下痛点与紧迫性。"
+        data-fb-fail="A 和 C 都是通知栏体和「然后」流水账，答不出「为什么偏偏是现在」。正确选 B：用预期与现实的落差（越躺刷手机越累）自然带出草本香锤动作。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 4 关 · 马梅特 3 问 × 砍“然后”</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          <strong>改造流水账：</strong>把废话原稿“周六店里有手作香锤，然后喝茶聊天，挺放松的”改活，选哪一版？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>本周六下午天和里举办草本香锤手作，还有点茶互动欢迎报名。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>本来周末只想窝沙发刷手机，偏偏越刷越累，不如来敲个香锤。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>我们准备了精选东方草本材料包，然后手把手教大家体验十分钟。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Q5 (Correct: A) -->
+      <article class="quiz-card" data-qid="q5" data-correct="0"
+        data-fb-pass="满分暗社交收口！前半句是极佳的嘴替金句，后半句「逛累了进来喝温水也欢迎」彻底消除花钱内疚感，观众 A 裸转给闺蜜 B 时 0 广告感、0 冒犯感。"
+        data-fb-fail="B 犯了催赞硬广红线（熟人圈绝不转广告），C 带 X/抖音式的拉踩挑衅（转给亲友像在骂人蠢）。正确选 A：体面说真话 + 零内疚进门小借口！">
+        <div class="quiz-header">
+          <span class="quiz-num">第 5 关 · 微信暗社交 A→B 收口</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          <strong>最后 5 秒留尾：</strong>哪句收尾最能让观众 A 毫无心理负担地转进微信闺蜜群或家人群？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>成年人花钱最怕的不是贵而是被套路，逛累了进来喝温水也欢迎。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>喜欢这条视频的朋友请点红心转发给闺蜜，点击主页立刻预约团购。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>别再去外面花冤枉钱当韭菜了，懂行聪明女人都知道来我们这家店。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <!-- SECTION 4: LIVE 5-CUT SCRIPT SURGERY SANDBOX -->
+    <section class="section-block" id="sandbox">
+      <span class="section-label">04 · 3 分钟「30 秒剧本手术沙盘」</span>
+      <h2>亲手落 5 刀：看流水账如何把信任血条拉到 100%</h2>
+      <p>
+        下面是一段典型 300 播的实体店流水账。依次点击下方 5 把手术刀，盯着顶部的<strong>观众信任与参与血条</strong>以及<strong>观众真实内心弹幕</strong>怎么变化：
+      </p>
+
+      <div class="sandbox-box">
+        <div class="trust-bar-wrap">
+          <div class="trust-meta">
+            <strong>观众信任与参与帮忙血条</strong>
+            <span class="trust-score" id="trust-score">18%</span>
+          </div>
+          <div class="trust-track" aria-hidden="true">
+            <div class="trust-fill" id="trust-fill"></div>
+          </div>
+        </div>
+
+        <div class="viewer-thought" id="viewer-thought" aria-live="polite">
+          观众内心（18%）：「又是一个报店名吹环境的广告，第 2 秒手指已经划走了。」
+        </div>
+
+        <div class="script-stage" aria-label="实时改造中的脚本">
+          <p class="script-line" data-line="cut1"
+             data-before="① 大家好，欢迎来到观音桥天和里御玺法尔健康生活馆。"
+             data-after="①【手部特写退货+递温水】今天在天和里店里，又把客人挑好的 2 样货亲手劝退放回货架了。">
+            ① 大家好，欢迎来到观音桥天和里御玺法尔健康生活馆。
+          </p>
+          <p class="script-line" data-line="cut2"
+             data-before="② 我们店里环境很温馨很舒服，平时有很多朋友过来玩。"
+             data-after="②【马梅特3问定锚】大周末逛观音桥，谁愿意刚坐下喘口气就被追着掏钱？">
+            ② 我们店里环境很温馨很舒服，平时有很多朋友过来玩。
+          </p>
+          <p class="script-line" data-line="cut3"
+             data-before="③ 然后店里有草本大香锤、精油皂这些非常受欢迎的手作项目。"
+             data-after="③【拒绝召唤+但是】她刚进门连温水都不敢喝，生怕十分钟就要办几千块的卡；但是聊了两句才知道，她最近累得只想歇会儿，那两样根本用不上。">
+            ③ 然后店里有草本大香锤、精油皂这些非常受欢迎的手作项目。
+          </p>
+          <p class="script-line" data-line="cut4"
+             data-before="④ 然后我们还有很专业的做脸护理，大家体验完都非常满意。"
+             data-after="④【第6步付出代价+所以】老实说观音桥房租真不便宜，以前硬推的客买完一次就跑光，差点扛不住；反倒劝她别花冤枉钱、先花 98 块敲个草本香锤，回头三四天自己又来做脸了。">
+            ④ 然后我们还有很专业的做脸护理，大家体验完都非常满意。
+          </p>
+          <p class="script-line" data-line="cut5"
+             data-before="⑤ 大家周末有空欢迎来观音桥天和里坐坐，记得点赞关注哦。"
+             data-after="⑤【嘴替+零内疚借口】成年人花钱最怕的从来不是贵，是花完觉得被套路了。逛累了进来喝杯温水坐会儿，不买东西也欢迎。">
+            ⑤ 大家周末有空欢迎来观音桥天和里坐坐，记得点赞关注哦。
+          </p>
+        </div>
+
+        <div class="cut-buttons">
+          <button type="button" class="cut-btn" data-cut="cut1" aria-pressed="false">
+            <span>第 1 刀：砍“大家好” → 换「救猫咪微动作」</span>
+            <span class="cut-pill">点击动刀</span>
+          </button>
+          <button type="button" class="cut-btn" data-cut="cut2" aria-pressed="false">
+            <span>第 2 刀：砍空泛环境夸赞 → 换「马梅特 3 问」定痛点</span>
+            <span class="cut-pill">点击动刀</span>
+          </button>
+          <button type="button" class="cut-btn" data-cut="cut3" aria-pressed="false">
+            <span>第 3 刀：砍“然后”报菜单 → 换「拒绝召唤 + 但是」</span>
+            <span class="cut-pill">点击动刀</span>
+          </button>
+          <button type="button" class="cut-btn" data-cut="cut4" aria-pressed="false">
+            <span>第 4 刀：砍“非常满意”吹牛 → 换「第 6 步付出代价 + 所以」</span>
+            <span class="cut-pill">点击动刀</span>
+          </button>
+          <button type="button" class="cut-btn" data-cut="cut5" aria-pressed="false">
+            <span>第 5 刀：砍求赞叫卖 → 换「嘴替真话 + 零内疚进门借口」</span>
+            <span class="cut-pill">点击动刀</span>
+          </button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="apply-all-cuts">一键落齐 5 刀看满格版</button>
+          <button type="button" class="btn btn-secondary" id="reset-cuts">退回流水账对比</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DEEP COLLAPSE NOTES (NATIVE DETAILS) -->
+    <section class="section-block accordion" aria-labelledby="deep-ref-heading">
+      <span class="section-label">05 · 按需展开备查（平时折叠防超载）</span>
+      <h2 id="deep-ref-heading">拍前 30 秒口诀与核心红线</h2>
+      <details>
+        <summary>写前绝不边写边填空：正确的两步创作节奏</summary>
+        <div class="details-body">
+          <p><strong>第一步（动笔前 30 秒）</strong>：只填皮克斯 4 句主线（原本以为 → 直到发生 → 但是/鸿沟 → 所以/结果）+ 观众 A 转给 B 的一句话附言。</p>
+          <p><strong>第二步（写初稿时合上全部框子）</strong>：对着手机语音像和朋友沙发聊天一样一口气说出真实经历，保住活人温度，绝不往嘴里硬塞“因此/底层逻辑/情绪价值”。</p>
+          <p><strong>第三步（拍前 2 分钟）</strong>：打开<a href="./cheatsheet.html">一页速查卡</a>，拿 7 刀检查表逐刀修完再按录制键。</p>
+        </div>
+      </details>
+      <details>
+        <summary>视频号熟人圈与御玺法尔 4 条一票否决红线</summary>
+        <div class="details-body">
+          <p>1. 对外<strong>零医疗/治病承诺</strong>；普通手环统一只称<strong>「圆形嵌件」</strong>（禁芯片/磁体/频率模块）。</p>
+          <p>2. 严禁照搬 X 平台重口味比喻或冷嘲热讽式拉踩（会毁掉微信熟人圈点红心的体面度）。</p>
+          <p>3. 严禁虚构不存在的客户和假案例，只拍天和里/门店真实发生的互动与真实感受。</p>
+          <p>4. 发布后 24 小时内严禁在内部大群拉赞稀释同城精准标签。</p>
+        </div>
+      </details>
+      <details>
+        <summary>本课推荐的一手主源与延伸阅读</summary>
+        <div class="details-body">
+          <p><strong>主源拆解</strong>：项目库内《Koda 推特百万爆款好莱坞结构深拆与 V6 合龙速学手册（2026-12-14）》与《跨行业终极人性引爆、暗社交回流母机 V6 核弹版》。</p>
+          <p><strong>原典延伸</strong>：Trey Parker &amp; Matt Stone NYU 2 分钟演讲（Therefore/But 法则）、Dan Harmon《Story Structure 101》、Robert McKee《故事》。</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 6: REAL-WORLD COMMITMENT & RECEIPT -->
+    <section class="section-block" id="receipt">
+      <span class="section-label">06 · 把知识钉死在明天行动上</span>
+      <h2>生成你的 10 分钟通关回执图（长按发群交作业）</h2>
+      <div class="card-white">
+        <label for="learner-name" style="display:block;font-size:0.85rem;font-weight:600;color:var(--ink-primary);margin-bottom:0.35rem;">执行人称呼</label>
+        <input id="learner-name" class="text-input" type="text" value="" placeholder="输入称呼">
+
+        <label for="tomorrow-action" style="display:block;font-size:0.85rem;font-weight:600;color:var(--ink-primary);margin-bottom:0.35rem;">锁定明天必落的 1 个实拍微动作</label>
+        <select id="tomorrow-action" class="text-input">
+          <option value="明天上午在天和里按 4 镜拍单实拍首条 A 动线（递温水+真实互动），绝不空转">明天上午在天和里实拍首条 A 动线（救猫咪+拒绝召唤+付出代价）</option>
+          <option value="今晚把桌面 12-09 的 22 秒发货粗剪配齐马梅特 3 问字幕，先进开拍发出第 1 条">今晚把桌面 22 秒粗剪配齐马梅特 3 问口播字幕，先进开拍发出</option>
+          <option value="拍前用一页速查卡过稿，把流水账全砍光，只盯本周转发数与到店数">拍前用一页速查卡 7 刀过稿，本周固定落地 A/B/C 三条视频号</option>
+        </select>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="gen-receipt-btn">生成苹果极简通关回执图</button>
+          <a class="btn btn-secondary" href="./cheatsheet.html">打开一页速查卡</a>
+        </div>
+      </div>
+
+      <div class="callout callout-pass">
+        <strong>随时向你的 AI 教练追问：</strong>看完任何一关如果还觉得“具体到我明天某个镜头怎么拍拿不准”，直接把你口述的 3 句话语音发给我，我当场按这 7 把刀替你逐秒动手术，直到实跑拿到 <code>[GO]</code>。
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      御玺法尔 · 视频号 V6.5 人性参与引擎 · 手机端离线可缓存 · 实拍拿结果
+    </footer>
+  </main>
+
+  <!-- Receipt Overlay (WeChat Long-Press Friendly) -->
+  <div class="receipt-overlay" id="receipt-overlay" role="dialog" aria-modal="true" aria-label="通关回执图">
+    <div class="receipt-sheet">
+      <img id="receipt-img" alt="10分钟通关回执图">
+      <p style="font-size:0.85rem;color:var(--ink-muted);margin-bottom:0.85rem;">在手机微信里<strong>长按上方图片</strong>即可保存或直接甩进团队群交作业</p>
+      <button type="button" class="btn btn-secondary" id="close-receipt-btn" style="width:100%;">关闭返回课程</button>
+    </div>
+  </div>
+
+  <script>
+/* ==========================================================================
+   Reusable Interactive Learning Engine (Quiz + Trust Sandbox + Canvas Card)
+   Offline-first, zero dependencies, localStorage progress persistence
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "yuxi_teach_human_soul_v1";
+
+  function loadState() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveState(patch) {
+    try {
+      const next = Object.assign(loadState(), patch);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      return next;
+    } catch {
+      return patch;
+    }
+  }
+
+  function showToast(msg) {
+    let el = document.getElementById("course-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "course-toast";
+      el.className = "toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  // Fallback for hiding compact top-bar when scroll-state query is unsupported
+  if (typeof CSS === "undefined" || !CSS.supports("container-type", "scroll-state")) {
+    const bar = document.querySelector(".top-bar");
+    let lastY = window.scrollY;
+    window.addEventListener(
+      "scroll",
+      () => {
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const y = Math.max(0, Math.min(window.scrollY, maxY));
+        if (y === lastY) return;
+        if (bar) bar.classList.toggle("is-hidden", y > lastY && y > bar.offsetHeight + 12);
+        lastY = y;
+      },
+      { passive: true }
+    );
+  }
+
+  // 1. Segmented Shell Switcher (X Shell vs WeChat Channels Soul)
+  const segButtons = document.querySelectorAll("[data-shell-switch]");
+  if (segButtons.length) {
+    segButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-shell-switch");
+        segButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        document.querySelectorAll(".bone-mode").forEach((el) => {
+          el.classList.toggle("is-hidden", el.getAttribute("data-mode") !== mode);
+        });
+      });
+    });
+  }
+
+  // 2. Progress Bar Computation
+  function updateOverallProgress() {
+    const fill = document.getElementById("overall-progress");
+    if (!fill) return;
+    const state = loadState();
+    const quizCards = document.querySelectorAll(".quiz-card");
+    const cutBtns = document.querySelectorAll(".cut-btn");
+    const total = quizCards.length + cutBtns.length;
+    if (!total) return;
+
+    const answered = Object.keys(state.quizzes || {}).length;
+    const cuts = Object.keys(state.cuts || {}).filter((k) => state.cuts[k]).length;
+    const pct = Math.min(100, Math.round(((answered + cuts) / total) * 100));
+    fill.style.width = pct + "%";
+
+    const scoreEl = document.getElementById("quiz-score-summary");
+    if (scoreEl && quizCards.length) {
+      let correct = 0;
+      quizCards.forEach((card) => {
+        const qid = card.getAttribute("data-qid");
+        const correctIdx = card.getAttribute("data-correct");
+        if (state.quizzes && String(state.quizzes[qid]) === String(correctIdx)) {
+          correct++;
+        }
+      });
+      scoreEl.textContent = `已完成 ${answered}/${quizCards.length} 题 · 首答命中 ${correct} 题`;
+    }
+  }
+
+  // 3. Quiz Engine (Test-first slap feedback, equal-length choices)
+  const quizCards = document.querySelectorAll(".quiz-card");
+  const initialState = loadState();
+
+  function renderQuizResult(card, chosenIdx) {
+    const correctIdx = card.getAttribute("data-correct");
+    const isRight = String(chosenIdx) === String(correctIdx);
+    const opts = card.querySelectorAll(".quiz-opt");
+    const fb = card.querySelector(".quiz-feedback");
+    const status = card.querySelector(".quiz-status");
+
+    opts.forEach((opt) => {
+      const idx = opt.getAttribute("data-idx");
+      opt.disabled = true;
+      opt.classList.remove("is-correct", "is-wrong");
+      if (idx === correctIdx) opt.classList.add("is-correct");
+      if (idx === String(chosenIdx) && !isRight) opt.classList.add("is-wrong");
+    });
+
+    if (fb) {
+      const rightText = card.getAttribute("data-fb-pass") || "";
+      const wrongText = card.getAttribute("data-fb-fail") || "";
+      fb.innerHTML = isRight
+        ? `<strong>命中底层骨头。</strong> ${rightText}`
+        : `<strong>踩坑预警。</strong> ${wrongText}`;
+      fb.className = "quiz-feedback show " + (isRight ? "fb-pass" : "fb-fail");
+    }
+    if (status) {
+      status.textContent = isRight ? "已过关" : "已拆穿盲区";
+      status.style.color = isRight ? "var(--pass-ink)" : "var(--danger-ink)";
+    }
+  }
+
+  quizCards.forEach((card) => {
+    const qid = card.getAttribute("data-qid");
+    if (initialState.quizzes && initialState.quizzes[qid] !== undefined) {
+      renderQuizResult(card, initialState.quizzes[qid]);
+    }
+    card.querySelectorAll(".quiz-opt").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        const chosen = opt.getAttribute("data-idx");
+        const st = loadState();
+        const quizzes = Object.assign({}, st.quizzes || {});
+        quizzes[qid] = chosen;
+        saveState({ quizzes });
+        renderQuizResult(card, chosen);
+        updateOverallProgress();
+      });
+    });
+  });
+
+  const resetQuizBtn = document.getElementById("reset-quizzes-btn");
+  if (resetQuizBtn) {
+    resetQuizBtn.addEventListener("click", () => {
+      saveState({ quizzes: {} });
+      quizCards.forEach((card) => {
+        card.querySelectorAll(".quiz-opt").forEach((opt) => {
+          opt.disabled = false;
+          opt.classList.remove("is-correct", "is-wrong");
+        });
+        const fb = card.querySelector(".quiz-feedback");
+        if (fb) fb.className = "quiz-feedback";
+        const st = card.querySelector(".quiz-status");
+        if (st) {
+          st.textContent = "待作答";
+          st.style.color = "var(--ink-muted)";
+        }
+      });
+      updateOverallProgress();
+      showToast("已重置 5 关考题，可重新裸考");
+    });
+  }
+
+  // 4. 30-Second Live Script Surgery Sandbox
+  const cutBtns = document.querySelectorAll(".cut-btn");
+  const trustFill = document.getElementById("trust-fill");
+  const trustScore = document.getElementById("trust-score");
+  const viewerThought = document.getElementById("viewer-thought");
+
+  const THOUGHTS = [
+    "观众内心（18%）：「又是一个报店名吹环境的广告，第 2 秒手指已经划走了。」",
+    "观众内心（36%）：「咦，开场直接把客人挑好的货退回去了？先停 3 秒看看发生啥了。」",
+    "观众内心（54%）：「废话砍干净了，点进来就知道是为了怕被套路办卡，有点意思。」",
+    "观众内心（72%）：「哈哈这不就是我吗！我也最怕一坐下喝杯水就被按着推卡。」",
+    "观众内心（88%）：「房租压力和以前硬推客跑光都敢说实话，这老板不是托儿，是实在人。」",
+    "观众内心（100%）：「不买东西也能坐着喝温水！立马转给闺蜜：周末去观音桥这家歇会儿。」"
+  ];
+
+  function refreshSandbox() {
+    if (!cutBtns.length) return;
+    const st = loadState();
+    const cuts = st.cuts || {};
+    let activeCount = 0;
+
+    cutBtns.forEach((btn) => {
+      const key = btn.getAttribute("data-cut");
+      const active = Boolean(cuts[key]);
+      if (active) activeCount++;
+      btn.setAttribute("aria-pressed", String(active));
+      const pill = btn.querySelector(".cut-pill");
+      if (pill) pill.textContent = active ? "已落刀" : "点击动刀";
+
+      const line = document.querySelector(`[data-line="${key}"]`);
+      if (line) {
+        line.textContent = active
+          ? line.getAttribute("data-after")
+          : line.getAttribute("data-before");
+        line.classList.toggle("is-upgraded", active);
+      }
+    });
+
+    const scores = [18, 36, 54, 72, 88, 100];
+    const score = scores[Math.min(activeCount, scores.length - 1)];
+
+    if (trustFill) {
+      trustFill.style.width = score + "%";
+      trustFill.style.background =
+        score >= 88 ? "var(--pass-ink)" : score >= 54 ? "var(--accent)" : "var(--danger-ink)";
+    }
+    if (trustScore) {
+      trustScore.textContent = score + "%";
+      trustScore.className =
+        "trust-score " + (score >= 88 ? "is-high" : score >= 54 ? "is-mid" : "");
+    }
+    if (viewerThought) {
+      viewerThought.textContent = THOUGHTS[Math.min(activeCount, THOUGHTS.length - 1)];
+      viewerThought.className =
+        "viewer-thought " + (score >= 88 ? "is-high" : score >= 54 ? "is-mid" : "");
+    }
+    updateOverallProgress();
+  }
+
+  cutBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-cut");
+      const st = loadState();
+      const cuts = Object.assign({}, st.cuts || {});
+      cuts[key] = !cuts[key];
+      saveState({ cuts });
+      refreshSandbox();
+    });
+  });
+
+  const applyAllCutsBtn = document.getElementById("apply-all-cuts");
+  if (applyAllCutsBtn) {
+    applyAllCutsBtn.addEventListener("click", () => {
+      const cuts = {};
+      cutBtns.forEach((b) => (cuts[b.getAttribute("data-cut")] = true));
+      saveState({ cuts });
+      refreshSandbox();
+      showToast("5 刀全部落定，信任血条满格");
+    });
+  }
+
+  const resetCutsBtn = document.getElementById("reset-cuts");
+  if (resetCutsBtn) {
+    resetCutsBtn.addEventListener("click", () => {
+      saveState({ cuts: {} });
+      refreshSandbox();
+      showToast("已恢复流水账原稿");
+    });
+  }
+
+  // 5. Copy Buttons
+  document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const targetId = btn.getAttribute("data-copy-target");
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const text = el.innerText || el.value || "";
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast("已复制到剪贴板，可直接发微信/开拍");
+      } catch {
+        showToast("请长按上方文字手动复制");
+      }
+    });
+  });
+
+  // 6. Canvas Receipt Generator (1080x1440 Apple Minimalist Card -> <img> for WeChat long-press)
+  const genReceiptBtn = document.getElementById("gen-receipt-btn");
+  const overlay = document.getElementById("receipt-overlay");
+  const closeOverlayBtn = document.getElementById("close-receipt-btn");
+
+  function wrapLines(ctx, text, maxWidth) {
+    const lines = [];
+    let current = "";
+    for (const ch of text) {
+      if (ctx.measureText(current + ch).width > maxWidth) {
+        lines.push(current);
+        current = ch;
+      } else {
+        current += ch;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  if (genReceiptBtn && overlay) {
+    genReceiptBtn.addEventListener("click", () => {
+      const nameInput = document.getElementById("learner-name");
+      const actionSelect = document.getElementById("tomorrow-action");
+      const name = (nameInput && nameInput.value.trim()) || "实拍执行人";
+      const action =
+        (actionSelect && actionSelect.value) || "明天上午在天和里按 4 镜拍单实拍首条 A 动线";
+
+      const st = loadState();
+      const quizDone = Object.keys(st.quizzes || {}).length;
+      const cutDone = Object.keys(st.cuts || {}).filter((k) => st.cuts[k]).length;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1440;
+      const ctx = canvas.getContext("2d");
+
+      // Background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 1080, 1440);
+
+      // Subtle top accent bar
+      const grad = ctx.createLinearGradient(0, 0, 1080, 0);
+      grad.addColorStop(0, "#0071e3");
+      grad.addColorStop(1, "#5e5ce6");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 14);
+
+      // Kicker
+      ctx.fillStyle = "#0071e3";
+      ctx.font = '600 28px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("LESSON 0001 · 视频号人性骨架通关回执", 84, 128);
+
+      // Title
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = '700 62px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("去壳留魂：从广告对手", 84, 224);
+      ctx.fillText("变成观众愿意帮的自己人", 84, 306);
+
+      // Hairline
+      ctx.strokeStyle = "#e5e5ea";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(84, 366);
+      ctx.lineTo(996, 366);
+      ctx.stroke();
+
+      // Learner & Stats Card
+      ctx.fillStyle = "#f5f5f7";
+      ctx.beginPath();
+      ctx.roundRect(84, 412, 912, 236, 28);
+      ctx.fill();
+
+      ctx.fillStyle = "#6e6e73";
+      ctx.font = '500 28px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("通关执行人", 128, 474);
+      ctx.fillText("实测训练进度", 420, 474);
+
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = '700 44px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(name, 128, 542);
+      ctx.fillStyle = "#1e8e3e";
+      ctx.font = '700 38px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(`打脸考题 ${quizDone}/5 · 手术刀 ${cutDone}/5`, 420, 540);
+
+      ctx.fillStyle = "#6e6e73";
+      ctx.font = '500 23px "PingFang SC", "Microsoft YaHei", sans-serif';
+      const today = new Date().toISOString().slice(0, 10);
+      ctx.fillText(`完成日期：${today}  |  救猫咪 · 拒绝召唤 · 付出代价 · 马梅特3问`, 128, 608);
+
+      // Core Motto Block
+      ctx.fillStyle = "#eef5ff";
+      ctx.beginPath();
+      ctx.roundRect(84, 692, 912, 260, 28);
+      ctx.fill();
+
+      ctx.fillStyle = "#0071e3";
+      ctx.font = '700 30px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("已刻进肌肉的 1 句真源", 128, 756);
+
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = '600 38px "PingFang SC", "Microsoft YaHei", sans-serif';
+      const mottoLines = wrapLines(
+        ctx,
+        "完美无瑕的商家拒绝参与；唯有先善待人、先露戒心、敢亮真代价的活人，才配让陌生人变成帮你的自己人。",
+        824
+      );
+      mottoLines.forEach((line, i) => ctx.fillText(line, 128, 822 + i * 56));
+
+      // Tomorrow Action Block
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#d2d2d7";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(84, 996, 912, 250, 28);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#1e8e3e";
+      ctx.font = '700 30px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("明天立刻落地的 1 个实拍微动作", 128, 1060);
+
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = '600 38px "PingFang SC", "Microsoft YaHei", sans-serif';
+      const actLines = wrapLines(ctx, action, 824);
+      actLines.forEach((line, i) => ctx.fillText(line, 128, 1128 + i * 56));
+
+      // Footer
+      ctx.fillStyle = "#6e6e73";
+      ctx.font = '500 26px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("御玺法尔 · 视频号 V6.5 人性参与引擎 · 实拍拿结果", 84, 1360);
+
+      const img = document.getElementById("receipt-img");
+      if (img) img.src = canvas.toDataURL("image/png");
+      const toastEl = document.getElementById("course-toast");
+      if (toastEl) toastEl.classList.remove("show");
+      overlay.classList.add("show");
+    });
+  }
+
+  if (closeOverlayBtn && overlay) {
+    closeOverlayBtn.addEventListener("click", () => overlay.classList.remove("show"));
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.remove("show");
+    });
+  }
+
+  // Init
+  refreshSandbox();
+  updateOverallProgress();
+})();
+
+</script>
+</body>
+</html>
