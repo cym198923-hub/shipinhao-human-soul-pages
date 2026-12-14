@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 原文纯享深拆 · 预期工程化管理 × 好莱坞 10 大精密齿轮</title>
+  <style>
+/* ==========================================================================
+   Apple 0.01% Minimalist + Tufte Course Design System (Shared Asset)
+   Mobile-first (390x844), offline-safe, WCAG-compliant rem typography & print
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-card: #f5f5f7;
+  --bg-elevated: #fbfbfd;
+  --ink-primary: #1d1d1f;
+  --ink-body: #424245;
+  --ink-muted: #6e6e73;
+  --border-hairline: #e5e5ea;
+  --border-strong: #d2d2d7;
+  --accent: #0071e3;
+  --accent-indigo: #5e5ce6;
+  --accent-soft: #eef5ff;
+  --danger-ink: #d70015;
+  --danger-bg: #fff2f2;
+  --danger-border: #ffd1d5;
+  --pass-ink: #1e8e3e;
+  --pass-bg: #f0faf2;
+  --pass-border: #c5e8ce;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  container-type: scroll-state;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-align: start;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Compact top bar (< 12% viewport height), hides gently on scroll down */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--border-hairline);
+  transition: transform 0.25s ease;
+}
+
+@container scroll-state((scrolled: bottom) and (scrollable: top)) {
+  .top-bar {
+    transform: translateY(-100%);
+  }
+}
+
+.top-bar.is-hidden:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+.top-bar:focus-within {
+  transform: none;
+}
+
+.top-bar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0.65rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand-tag {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-indigo));
+  flex-shrink: 0;
+}
+
+.top-links {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  min-block-size: 2rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-pill:hover {
+  background: #dfeeff;
+}
+
+.progress-strip {
+  height: 3px;
+  width: 100%;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-indigo));
+  transition: width 0.35s ease;
+}
+
+/* Main reading column */
+.page-shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1.1rem 4.5rem;
+}
+
+:target {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Typography */
+h1, h2, h3 {
+  color: var(--ink-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-wrap: balance;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+}
+
+h3 {
+  font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.2rem);
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+p {
+  margin: 0 0 0.9rem;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* Hero & Kicker */
+.hero {
+  padding: 1rem 0 1.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 1.75rem;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.hero-lead {
+  font-size: 1.0625rem;
+  color: var(--ink-body);
+  line-height: 1.6;
+  margin-bottom: 1.15rem;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.meta-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+}
+
+/* Cards & Sections */
+.section-block {
+  margin-bottom: 2.25rem;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.card-white {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-subtle);
+  margin-bottom: 1rem;
+}
+
+.callout {
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  margin: 1rem 0;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+}
+
+.callout-accent {
+  background: var(--accent-soft);
+  border-color: #cde3ff;
+  color: var(--ink-primary);
+}
+
+.callout-danger {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--ink-primary);
+}
+
+.callout-pass {
+  background: var(--pass-bg);
+  border-color: var(--pass-border);
+  color: var(--ink-primary);
+}
+
+/* Visual Diagram Container */
+.diagram-frame {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  margin: 1rem 0 1.25rem;
+  overflow: hidden;
+}
+
+.diagram-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.diagram-caption {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  margin-top: 0.7rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-hairline);
+  margin-bottom: 0;
+}
+
+/* Segmented Switch (X Shell vs WeChat Channels Soul) */
+.segment-control {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.35rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.segment-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.6rem 0.75rem;
+  min-block-size: 2.6rem;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.segment-btn[aria-pressed="true"] {
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Comparison Grid */
+.bone-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.bone-item {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.05rem;
+}
+
+.bone-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.bone-title {
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-size: 1rem;
+}
+
+.bone-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--ink-muted);
+}
+
+.bone-badge-blue {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.bone-badge-red {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+.bone-why {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.55rem;
+}
+
+.bone-mode {
+  font-size: 0.9375rem;
+  color: var(--ink-primary);
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  margin: 0;
+}
+
+.bone-mode[data-mode="x"] {
+  border-left: 3px solid var(--ink-muted);
+}
+
+.bone-mode[data-mode="wx"] {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Quiz Module (Equal-length options, thumb-friendly) */
+.quiz-card {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  margin-bottom: 1.15rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.quiz-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.quiz-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.quiz-scenario {
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.95rem;
+  font-size: 0.9375rem;
+  color: var(--ink-primary);
+  margin-bottom: 0.9rem;
+  border-left: 3px solid var(--border-strong);
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.quiz-opt {
+  appearance: none;
+  width: 100%;
+  text-align: start;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  min-block-size: 3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  transition: border-color 0.18s, background 0.18s, transform 0.12s;
+}
+
+.quiz-opt:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: #f8fbff;
+}
+
+.quiz-opt:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.opt-key {
+  flex-shrink: 0;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.05rem;
+}
+
+.quiz-opt.is-correct {
+  background: var(--pass-bg);
+  border-color: var(--pass-ink);
+}
+
+.quiz-opt.is-correct .opt-key {
+  background: var(--pass-ink);
+  color: #ffffff;
+}
+
+.quiz-opt.is-wrong {
+  background: var(--danger-bg);
+  border-color: var(--danger-ink);
+}
+
+.quiz-opt.is-wrong .opt-key {
+  background: var(--danger-ink);
+  color: #ffffff;
+}
+
+.quiz-feedback {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  display: none;
+}
+
+.quiz-feedback.show {
+  display: block;
+}
+
+.quiz-feedback.fb-pass {
+  background: var(--pass-bg);
+  border: 1px solid var(--pass-border);
+  color: var(--ink-primary);
+}
+
+.quiz-feedback.fb-fail {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--ink-primary);
+}
+
+/* Surgery Sandbox Simulator */
+.sandbox-box {
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.trust-bar-wrap {
+  margin-bottom: 1rem;
+}
+
+.trust-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.trust-score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--danger-ink);
+}
+
+.trust-score.is-mid {
+  color: var(--accent);
+}
+
+.trust-score.is-high {
+  color: var(--pass-ink);
+}
+
+.trust-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+
+.trust-fill {
+  height: 100%;
+  width: 18%;
+  border-radius: 999px;
+  background: var(--danger-ink);
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.viewer-thought {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.875rem;
+  color: var(--ink-primary);
+  margin-bottom: 1rem;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.viewer-thought.is-mid {
+  background: var(--accent-soft);
+  border-color: #cde3ff;
+}
+
+.viewer-thought.is-high {
+  background: var(--pass-bg);
+  border-color: var(--pass-border);
+}
+
+.script-stage {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--ink-primary);
+}
+
+.script-line {
+  margin: 0 0 0.45rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 8px;
+  transition: background 0.25s;
+}
+
+.script-line:last-child {
+  margin-bottom: 0;
+}
+
+.script-line.is-upgraded {
+  background: #ffffff;
+  border-left: 3px solid var(--pass-ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.cut-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cut-btn {
+  appearance: none;
+  font-family: inherit;
+  text-align: start;
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  min-block-size: 2.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+  font-weight: 500;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.cut-btn:hover {
+  border-color: var(--accent);
+}
+
+.cut-btn[aria-pressed="true"] {
+  background: var(--pass-bg);
+  border-color: var(--pass-ink);
+  color: var(--pass-ink);
+  font-weight: 600;
+}
+
+.cut-pill {
+  font-size: 0.75rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.cut-btn[aria-pressed="true"] .cut-pill {
+  background: var(--pass-ink);
+  color: #ffffff;
+}
+
+/* Native Details Accordion (Modern Web Guidance compliant) */
+.accordion details {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  margin-bottom: 0.65rem;
+  overflow: hidden;
+}
+
+.accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary::before {
+  content: "";
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  flex-shrink: 0;
+  border-right: 2px solid var(--ink-muted);
+  border-bottom: 2px solid var(--ink-muted);
+  transform: rotate(-45deg);
+  margin-right: 0.15rem;
+}
+
+.accordion details[open] > summary::before {
+  transform: rotate(45deg);
+  border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .accordion summary::before {
+    transition: transform 0.2s ease;
+  }
+}
+
+.details-body {
+  padding: 0 1rem 1rem 2.15rem;
+  font-size: 0.92rem;
+  color: var(--ink-body);
+}
+
+/* Action Buttons & Inputs */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.7rem 1.25rem;
+  min-block-size: 2.75rem;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  transition: opacity 0.18s, background 0.18s, border-color 0.18s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  border-color: var(--border-hairline);
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+}
+
+.text-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  margin-bottom: 0.7rem;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Receipt Modal Overlay (WeChat long-press friendly) */
+.receipt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(29, 29, 31, 0.72);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.receipt-overlay.show {
+  display: flex;
+}
+
+.receipt-sheet {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.receipt-sheet img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-hairline);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+/* Tables for Cheatsheet */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  margin: 0.85rem 0 1.25rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  background: var(--bg-canvas);
+}
+
+th, td {
+  padding: 0.7rem 0.8rem;
+  text-align: start;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Checklist styling */
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.check-list li {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  font-size: 0.93rem;
+}
+
+.check-num {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 7px;
+  background: var(--ink-primary);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.08rem;
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink-primary);
+  color: #ffffff;
+  font-size: 0.875rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.footer-note {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* Print Stylesheet (Clean 1-page A4 Cheatsheet & Full Lesson Archive) */
+@media print {
+  .top-bar, .no-print, .toast, .receipt-overlay {
+    display: none !important;
+  }
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+    background: #ffffff;
+    color: #000000;
+  }
+  .page-shell {
+    max-width: 100%;
+    padding: 0;
+  }
+  .card, .card-white, .quiz-card, .bone-item {
+    box-shadow: none;
+    break-inside: avoid;
+    border-color: #cccccc;
+  }
+  details::details-content {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+}
+
+</style>
+</head>
+<body data-storage-key="yuxi_teach_x_original_v1">
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-tag">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>X 原文纯享深拆 · 预期工程</span>
+      </div>
+      <nav class="top-links" aria-label="课程导航">
+        <a class="nav-pill" href="./x-original-cheatsheet.html">10 齿轮速查卡</a>
+        <a class="nav-pill" href="#sandbox">5 检手术台</a>
+        <a class="nav-pill" href="./index.html">视频号转译</a>
+      </nav>
+    </div>
+    <div class="progress-strip" aria-hidden="true">
+      <div class="progress-fill" id="overall-progress"></div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- HERO -->
+    <section class="hero">
+      <span class="kicker">零稀释纯原典 · 5,484 字逐行解剖</span>
+      <h1>内容创作不是靠灵感，而是「对读者预期的工程化管理」</h1>
+      <p class="hero-lead">
+        不贴任何行业标签，100% 吃透 Koda（<code>@wadezone</code>）28.6 万浏览 X 原文的核心真相：<strong>什么时候让你停顿、什么时候让你以为“真简单”、什么时候在 50% 一刀翻盘、为什么连环“但是”拽你滑到底——全都是按比例提前算好的。</strong>
+      </p>
+      <div class="meta-row">
+        <span class="meta-chip">原典坐标：129 行全周期解剖</span>
+        <span class="meta-chip">核心骨架：10 大精密齿轮 + 5 个致命区分</span>
+        <span class="meta-chip">防死板秘诀：写前 / 初稿 / 写后三分离</span>
+      </div>
+    </section>
+
+    <!-- SECTION 1: VISUAL DIAGRAM #1 (0-100% META BLUEPRINT) -->
+    <section class="section-block" id="meta-blueprint">
+      <span class="section-label">01 · 第 1 张全景图（129 行明牌套娃施工图）</span>
+      <h2>Koda 这篇 5,484 字原文自己是怎么操控你滑到底的？</h2>
+      <p>
+        原文最狠的机关在<strong>第 21–22 行</strong>：作者直接摊牌设下“元实验赌局”（<em>“拿你正在读的这篇做实验”</em>），随后整篇严格按<strong>三幕 25%-50%-25% × 救猫咪精确百分比</strong>施工，最后在 99% 呼应 1% 揭底收网：
+      </p>
+
+      <div class="diagram-frame">
+        <svg viewBox="0 0 680 350" role="img" aria-label="Koda原文0%到100%预期工程操控全景图：0-5%明牌赌局，5-25%三铁证挂双问，25-50%故意制造假胜利陷阱，50%中点一刀但是推翻，50-80%连环但是剥洋葱，80-93%刻度缩放现场改稿，93-100%揭晓实验扣清单逼收藏">
+          <defs>
+            <linearGradient id="xCurve" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0071e3" />
+              <stop offset="48%" stop-color="#5e5ce6" />
+              <stop offset="68%" stop-color="#d70015" />
+              <stop offset="100%" stop-color="#1e8e3e" />
+            </linearGradient>
+          </defs>
+
+          <!-- 3 Act header bands -->
+          <rect x="20" y="16" width="158" height="24" rx="8" fill="#eef5ff" />
+          <text x="99" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0071e3">第一幕 0–25%（行15–42）</text>
+
+          <rect x="186" y="16" width="308" height="24" rx="8" fill="#f5f5f7" />
+          <text x="340" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d1d1f">第二幕 25–80%（行43–97 · 先抬后摔再连环剥壳）</text>
+
+          <rect x="502" y="16" width="158" height="24" rx="8" fill="#f0faf2" />
+          <text x="581" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e8e3e">第三幕 80–100%（行98–129）</text>
+
+          <!-- Grid lines -->
+          <line x1="20" y1="168" x2="660" y2="168" stroke="#e5e5ea" stroke-width="1.2" stroke-dasharray="5 5" />
+          <line x1="184" y1="48" x2="184" y2="274" stroke="#e5e5ea" stroke-width="1" stroke-dasharray="4 4" />
+          <line x1="348" y1="48" x2="348" y2="274" stroke="#ffd1d5" stroke-width="1.5" stroke-dasharray="4 4" />
+          <line x1="512" y1="48" x2="512" y2="274" stroke="#e5e5ea" stroke-width="1" stroke-dasharray="4 4" />
+
+          <!-- Reader Expectation Curve -->
+          <path d="M 36 172 C 75 130, 120 120, 184 134 C 248 146, 295 82, 344 78 C 365 78, 378 198, 412 204 C 446 210, 468 156, 512 138 C 556 120, 600 84, 646 66"
+                fill="none" stroke="url(#xCurve)" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Key Nodes -->
+          <circle cx="52" cy="154" r="6" fill="#0071e3" stroke="#ffffff" stroke-width="2" />
+          <circle cx="184" cy="134" r="6" fill="#0071e3" stroke="#ffffff" stroke-width="2" />
+          <circle cx="344" cy="78" r="7.5" fill="#5e5ce6" stroke="#ffffff" stroke-width="2" />
+          <circle cx="408" cy="204" r="7.5" fill="#d70015" stroke="#ffffff" stroke-width="2" />
+          <circle cx="534" cy="128" r="6" fill="#1e8e3e" stroke="#ffffff" stroke-width="2" />
+          <circle cx="644" cy="68" r="7" fill="#1e8e3e" stroke="#ffffff" stroke-width="2" />
+
+          <!-- Annotations -->
+          <text x="52" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0071e3">1% 明牌赌局</text>
+          <text x="52" y="213" text-anchor="middle" font-size="10.5" fill="#6e6e73">摊底牌做实验</text>
+          <text x="52" y="228" text-anchor="middle" font-size="10.5" fill="#6e6e73">废掉关闭键</text>
+
+          <text x="184" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1d1f">25% 挂双问</text>
+          <text x="184" y="213" text-anchor="middle" font-size="10.5" fill="#6e6e73">不复杂 vs 不简单</text>
+          <text x="184" y="228" text-anchor="middle" font-size="10.5" fill="#6e6e73">3铁证+250万字</text>
+
+          <text x="326" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5e5ce6">50% 假胜利陷阱</text>
+          <text x="274" y="114" text-anchor="middle" font-size="10.5" fill="#424245">故意让你以为</text>
+          <text x="274" y="129" text-anchor="middle" font-size="10.5" fill="#424245">“照填空就行”</text>
+
+          <text x="414" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d70015">50→80% 一刀翻盘</text>
+          <text x="414" y="249" text-anchor="middle" font-size="10.5" fill="#424245">AI拦23处违规 + 三连“但是”</text>
+          <text x="414" y="264" text-anchor="middle" font-size="10.5" fill="#424245">因果→换卷→代价→3问</text>
+
+          <text x="556" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e8e3e">85% 现场动刀</text>
+          <text x="556" y="179" text-anchor="middle" font-size="10.5" fill="#424245">刻度缩放律</text>
+          <text x="556" y="194" text-anchor="middle" font-size="10.5" fill="#424245">三分离写稿法</text>
+
+          <text x="626" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e8e3e">99% 揭底呼应1%</text>
+          <text x="612" y="232" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e8e3e">100% 扣住清单</text>
+          <text x="612" y="248" text-anchor="middle" font-size="10.5" fill="#6e6e73">逼出 2.33x 藏赞比</text>
+
+          <!-- Bottom summary bar -->
+          <rect x="20" y="292" width="640" height="44" rx="10" fill="#f5f5f7" />
+          <text x="340" y="311" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1d1f">原文最隐蔽的暗招：绝不列“第1、第2、第3”，而是每节把上一节的解药当靶子用“但是”打碎</text>
+          <text x="340" y="328" text-anchor="middle" font-size="11" fill="#6e6e73">填满格子→但是像流水账 ｜ 接顺因果→但是中途走神 ｜ 加上小高潮→但是读完像吹牛广告</text>
+        </svg>
+        <p class="diagram-caption">
+          一眼看懂：这不是一篇“读书笔记”，是一台<strong>自己边讲原理、边在你大脑里现场执行该原理的精密机器</strong>。
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: VISUAL DIAGRAM #2 (HARMON 8-STEP CIRCLE + SAVE THE CAT %) -->
+    <section class="section-block" id="circle-and-beats">
+      <span class="section-label">02 · 第 2 张全景图（核心坐标与 8 步闭环）</span>
+      <h2>丹·哈蒙 8 步故事圈 × 救猫咪精确百分比坐标</h2>
+      <p>
+        Koda 原文核心公理：<strong>「比例比绝对页码重要，变的是刻度，骨架没变。」</strong>下面把原文引用的 8 步圈（2003 年 5 分钟淘汰赛压出来的生存公式）与救猫咪 15 节拍关键坐标钉死在一张图里：
+      </p>
+
+      <div class="diagram-frame">
+        <svg viewBox="0 0 680 330" role="img" aria-label="丹哈蒙8步故事圈与救猫咪百分比刻度合图：1舒适区、2想要、3跨入陌生、4摸索受挫、5拿到想要、6付出惨重代价、7回到熟悉、8整个人变了">
+          <!-- Left: Dan Harmon 8-step Circle -->
+          <rect x="16" y="16" width="388" height="298" rx="14" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2" />
+          <text x="210" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d1d1f">丹·哈蒙 8 步故事圈（完整闭环）</text>
+
+          <!-- Horizon divider -->
+          <line x1="40" y1="168" x2="380" y2="168" stroke="#d2d2d7" stroke-width="1.2" stroke-dasharray="5 4" />
+          <text x="210" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#0071e3">上半圆：熟悉世界（秩序）</text>
+          <text x="210" y="186" text-anchor="middle" font-size="11" font-weight="600" fill="#d70015">下半圆：陌生世界（混乱与代价）</text>
+
+          <!-- Main circle -->
+          <circle cx="210" cy="168" r="88" fill="none" stroke="#d2d2d7" stroke-width="2.5" />
+          <!-- Highlight arc 5->6->7 in red -->
+          <path d="M 210 256 A 88 88 0 0 1 122 168" fill="none" stroke="#d70015" stroke-width="4" />
+
+          <!-- 8 Step Dots & Labels -->
+          <!-- 1: Top -->
+          <circle cx="210" cy="80" r="11" fill="#1d1d1f" /><text x="210" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+          <text x="210" y="62" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d1d1f">待在舒适区</text>
+          <!-- 2: Top-Right -->
+          <circle cx="272" cy="106" r="11" fill="#0071e3" /><text x="272" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+          <text x="332" y="102" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0071e3">想要某物</text>
+          <text x="332" y="117" text-anchor="middle" font-size="10" fill="#6e6e73">+拒绝召唤犹豫</text>
+          <!-- 3: Right -->
+          <circle cx="298" cy="168" r="11" fill="#1d1d1f" /><text x="298" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+          <text x="348" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d1d1f">跨入陌生</text>
+          <!-- 4: Bottom-Right -->
+          <circle cx="272" cy="230" r="11" fill="#1d1d1f" /><text x="272" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+          <text x="334" y="234" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d1d1f">摸索受挫</text>
+          <!-- 5: Bottom -->
+          <circle cx="210" cy="256" r="11" fill="#5e5ce6" /><text x="210" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text>
+          <text x="210" y="284" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5e5ce6">拿到想要的</text>
+          <text x="210" y="299" text-anchor="middle" font-size="10" fill="#6e6e73">（99%人写到这结束→像吹牛！）</text>
+          <!-- 6: Bottom-Left (CRITICAL RED) -->
+          <circle cx="148" cy="230" r="13" fill="#d70015" stroke="#ffd1d5" stroke-width="3" /><text x="148" y="234" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text>
+          <text x="82" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#d70015">付惨重代价</text>
+          <text x="82" y="244" text-anchor="middle" font-size="10" font-weight="600" fill="#d70015">75% 灵魂黑夜</text>
+          <!-- 7: Left -->
+          <circle cx="122" cy="168" r="11" fill="#1e8e3e" /><text x="122" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">7</text>
+          <text x="72" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e8e3e">回到熟悉</text>
+          <!-- 8: Top-Left -->
+          <circle cx="148" cy="106" r="11" fill="#1e8e3e" /><text x="148" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">8</text>
+          <text x="84" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e8e3e">人已改变</text>
+
+          <!-- Right: Save the Cat % Coordinates -->
+          <rect x="416" y="16" width="248" height="298" rx="14" fill="#f5f5f7" stroke="#e5e5ea" stroke-width="1.2" />
+          <text x="540" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d1d1f">救猫咪精确百分比刻度</text>
+
+          <rect x="432" y="56" width="216" height="32" rx="8" fill="#ffffff" />
+          <text x="444" y="76" font-size="11.5" font-weight="700" fill="#0071e3">1% ↔ 99%</text>
+          <text x="518" y="76" font-size="11.5" fill="#1d1d1f">开场与终场前后呼应</text>
+
+          <rect x="432" y="94" width="216" height="32" rx="8" fill="#ffffff" />
+          <text x="444" y="114" font-size="11.5" font-weight="700" fill="#1d1d1f">5% · 10%</text>
+          <text x="518" y="114" font-size="11.5" fill="#1d1d1f">主题陈述 / 催化剂</text>
+
+          <rect x="432" y="132" width="216" height="32" rx="8" fill="#ffffff" />
+          <text x="444" y="152" font-size="11.5" font-weight="700" fill="#1d1d1f">20%</text>
+          <text x="518" y="152" font-size="11.5" fill="#1d1d1f">主动决定进第二幕</text>
+
+          <rect x="432" y="170" width="216" height="32" rx="8" fill="#eef5ff" />
+          <text x="444" y="190" font-size="11.5" font-weight="700" fill="#5e5ce6">50%</text>
+          <text x="518" y="190" font-size="11.5" font-weight="600" fill="#1d1d1f">中点转折（假胜利）</text>
+
+          <rect x="432" y="208" width="216" height="32" rx="8" fill="#fff2f2" />
+          <text x="444" y="228" font-size="11.5" font-weight="700" fill="#d70015">75%</text>
+          <text x="518" y="228" font-size="11.5" font-weight="700" fill="#d70015">掉进谷底（灵魂黑夜）</text>
+
+          <rect x="432" y="248" width="216" height="52" rx="8" fill="#ffffff" stroke="#cde3ff" stroke-width="1" />
+          <text x="540" y="269" text-anchor="middle" font-size="11" font-weight="700" fill="#0071e3">冯内古特“坑里的人”曲线</text>
+          <text x="540" y="287" text-anchor="middle" font-size="10.5" fill="#424245">原本好→掉坑→爬出比开头更好</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ALL 10 PRECISION GEARS (TOGGLEABLE) -->
+    <section class="section-block" id="ten-gears">
+      <span class="section-label">03 · 原文 10 大精密齿轮（1 个不漏）</span>
+      <h2>一键切换：底层精确机制 ↔ 99% 新手最易搞混的致命误区</h2>
+      <p>
+        点击开关逐项对照——把 Koda 串起的 10 颗编剧齿轮和它们之间最细微的<strong>致命区分点</strong>一次性焊进脑子：
+      </p>
+
+      <div class="segment-control" role="group" aria-label="机制与误区切换">
+        <button type="button" class="segment-btn" data-shell-switch="wx" aria-pressed="true">底层精确机制（原文真骨肉）</button>
+        <button type="button" class="segment-btn" data-shell-switch="x" aria-pressed="false">新手最易搞混的致命误区</button>
+      </div>
+
+      <div class="bone-grid">
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">01 · 普罗普《民间故事形态学》（1928）</span>
+            <span class="bone-badge">顺序铁律 · 行45–46</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核心机制：</strong>拆数百篇民间故事得出 7 种角色功能 + 31 个叙事动作。关键规律：<strong>你可以跳过其中几步，但它们出现的先后顺序从来不乱。</strong></p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>致命误区：</strong>以为 31 个步骤必须全塞进去，或者把“高潮结果”和“受挫代价”的先后顺序乱颠倒，导致读者情绪脱节。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">02 · 悉德·菲尔德三幕（1979）：被动事件 ≠ 主动转折</span>
+            <span class="bone-badge bone-badge-red">核心区分 · 行49–50</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核心机制：</strong>120 页拆成 25% / 50% / 25%。<strong>激励事件</strong>是被动发生在主角身上的事（红药丸递到面前）；<strong>第一幕转折点</strong>是主角<strong>主动做决定、正式卷进冲突</strong>（尼奥决定吞下去）。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>致命误区：</strong>只写“发生了什么意外”，从不写“主角做出主动选择的那一秒”——没有主动选择，主角只是被动受气包，故事根本进不了第二幕。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">03 · 布莱克·斯奈德《救猫咪！》（2005）</span>
+            <span class="bone-badge bone-badge-blue">节拍+10类型 · 行51–56</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核心机制：</strong>① 15 节拍精确百分比坐标（1%↔99% 呼应，50% 中点，75% 谷底）；② 开场不久做件有好感小事（《异形 2》救猫）让观众站你这边；③ <strong>抛开表面题材，按“主角经历了什么转变”分 10 种类型</strong>（屋里有怪物 / 有麻烦的老兄 / 傻子得胜）。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>致命误区：</strong>按“科幻/爱情/美业/科技”这种表面外壳找对标，看不出《大白鲨》和《异形》底下是同一套“屋里有怪物”骨架。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">04 · 冯内古特《故事的形状》（1940s）</span>
+            <span class="bone-badge">情绪曲线 · 行57–59</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核心机制：</strong>最稳情绪曲线叫<strong>“坑里的人（Man in Hole）”</strong>：主角原本好好的 → 突然掉进麻烦里 → 折腾半天爬出来 → 处境比开头更好。已被算法扫海量故事证实。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>致命误区：</strong>画成一条平直线或一路向上的斜线——没有“掉进坑里”的下坠，爬出来时观众大脑根本分泌不出多巴胺。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">05 · 反机械填空（特鲁比《故事解剖》+ 200 万爆文反例）</span>
+            <span class="bone-badge bone-badge-red">50%大反转 · 行64–68</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核心机制：</strong>Koda 亲证：200 万浏览长文改了 10 版，几个月后塞回自己搭的 AI 质检机按死规矩被拦出 <strong>23 处违规</strong>。框架从外面硬套只会批产工整但没人看的烂稿。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>致命误区：</strong>一边写初稿一边对照 15 节拍表逐格填空——把自己的活人语气和真想法全填死了，只剩四平八稳的模板味。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">06 · 特雷·帕克「但是/所以」+ 皮克斯 6 句脊梁</span>
+            <span class="bone-badge bone-badge-blue">杀流水账 · 行70–76</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核心机制：</strong>大纲两段间能填进“然后”就废了，只能接<strong>“但是”或“所以”</strong>。皮克斯 6 句：<em>很久以前有谁 → 每天过着什么日子 → 有一天发生了什么 → 因为那样引出什么 → 因为那样又引出什么 → 直到最后怎样</em>。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>致命误区：</strong>写满篇“第一、第二、第三”，全靠“然后”硬粘在一起——信息流里扫一眼就被零犹豫划走。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">07 · 弗兰克·丹尼尔「八序列法」+ 每 800 字“你可能会说”</span>
+            <span class="bone-badge">防走神换卷 · 行77–81</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核心机制：</strong>早期 35mm 胶片一卷只能放 10–15 分钟，换卷前必须留小高潮防观众溜走 → 把长内容拆成 <strong>8 段迷你电影</strong>（上段解决完问题顺势带出下段新问题）；罗辑思维每 800 字插一句<strong>“你可能会说”</strong>提前帮读者说出反驳再推深一层。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>致命误区：</strong>只把大逻辑接顺，但一口气平铺两千字不给任何小转折或反驳停顿——读者读到一半注意力自然断崖关掉。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">08 · 沃格勒「拒绝召唤」+ 丹·哈蒙第 6 步「付出代价」</span>
+            <span class="bone-badge bone-badge-red">去吹牛感 · 行82–94</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核心机制：</strong>① <strong>拒绝召唤</strong>：收到邀请先害怕、犹豫、找借口推辞（越犹豫观众越觉得“跟我一样”）；② <strong>第 6 步付出代价</strong>（对应救猫咪 75% 灵魂黑夜）：拿到想要的东西后<strong>必须付出惨重代价</strong>，再爬回熟悉世界完成改变。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>致命误区：</strong>写案例/复盘写到第 5 步“拿到结果”就草草吹牛收尾（以前多难→学一招→起飞），把最真实的两段人性情绪删光，一眼像假广告。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">09 · 大卫·马梅特 3 问 + 罗伯特·麦基“鸿沟”</span>
+            <span class="bone-badge">删废话铡刀 · 行95–97</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核心机制：</strong>① 马梅特 2005 全大写备忘录 3 问：<strong>谁想要什么？拿不到会怎样？为什么偏偏是现在？</strong>答不上来直接删；② 麦基《故事》：每场戏演完正负价值必须翻面，推动前进的唯一燃料是<strong>预期和现实的“鸿沟”</strong>。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>致命误区：</strong>舍不得删自己写顺了的背景铺垫段，导致连续好几段人物处境和读者认知毫无正负翻面。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">10 · 刻度缩放律 + 写前/初稿/写后「三分离法」</span>
+            <span class="bone-badge bone-badge-blue">实操总解法 · 行98–118</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核心机制：</strong>① 比例不变只换刻度（短推/短视频只需走完<strong>预期 → 但是鸿沟 → 所以后果</strong>三步）；② <strong>写前</strong>只用皮克斯 6 句定主线 → <strong>初稿</strong>把框子全合上痛快写 → <strong>写后</strong>拿 5 问检查表逐条改，保住活人语气又吃满结构红利。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>致命误区：</strong>要么完全不用框架靠等灵感，要么边写初稿边查节拍表——两头踩空。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 5-ROUND PRECISION QUIZ -->
+    <section class="section-block" id="quiz">
+      <span class="section-label">04 · 5 关原典硬核区分考（等字数 24 字/项，零线索）</span>
+      <h2>专考原文里最容易看漏的 5 个精确区分点</h2>
+      <div class="callout callout-accent" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <span id="quiz-score-summary" style="font-weight:600;font-size:0.9rem;">已完成 0/5 题 · 首答命中 0 题</span>
+        <button type="button" class="btn btn-secondary" id="reset-quizzes-btn" style="padding:0.4rem 0.9rem;min-block-size:2.1rem;font-size:0.82rem;">重置重考</button>
+      </div>
+
+      <!-- Q1 (Correct: B) -->
+      <article class="quiz-card" data-qid="x_q1" data-correct="1"
+        data-fb-pass="精准吃透悉德·菲尔德最易搞混的区分（行50）！A 把药丸摆到面前只是被动发生的「激励事件」，只有 B 尼奥主动决定吞下去，才是正式卷入冲突的「第一幕转折点」。"
+        data-fb-fail="正好踩进新手最常搞混的坑！A 递药丸是被动发生的激励事件，不是转折点。正确选 B：第一幕转折点必须是主角主动做决定、正式卷进冲突的那一秒。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 1 关 · 激励事件 vs 第一幕转折点</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          按原文引用的悉德·菲尔德三幕定义，以下《黑客帝国》哪一幕才是真正的<strong>「第一幕转折点」</strong>？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>莫菲斯把红蓝两颗药丸同时摆到尼奥面前让他挑一颗。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>尼奥权衡之后主动伸出手决定把那颗红药丸吞进肚里。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>尼奥在公司加班时莫名其妙收到一个陌生人寄的手机。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Q2 (Correct: C) -->
+      <article class="quiz-card" data-qid="x_q2" data-correct="2"
+        data-fb-pass="抓住了全篇最值钱的操作铁律（行67+行109–118）！框架绝不能拿来写初稿填空，必须「写前定主线 → 初稿合框保语气 → 写后拿框架当体检表改」。"
+        data-fb-fail="A 否定了结构工程，B 正是好莱坞批产烂片的死路。正确选 C：初稿合上框架顺自己语气写，完稿后再拿检查表逐刀改，才能既有结构又有活人味。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 2 关 · 200 万爆文被 AI 拦 23 处的启示</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          Koda 自曝 200 万爆文塞进 AI 质检机被拦出 23 处“违规”，这直接推导出什么正确的写稿方式？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>爆款文章不需要任何剧本结构，全靠灵感爆发顺手写出。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>只要把十五个节拍的字数比例卡得更死，就能彻底过检。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>初稿必须合上框子痛快写，完稿后再拿框架当体检表修。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Q3 (Correct: A) -->
+      <article class="quiz-card" data-qid="x_q3" data-correct="0"
+        data-fb-pass="彻底贯通了「八序列法」（行79–81）！无论是 35mm 胶片每 15 分钟换卷前的小高潮，还是每 800 字插一句“你可能会说”，本质都是在人注意力断崖前制造迷你闭环与新问号。"
+        data-fb-fail="不是为了凑字数，也不是为了显有文化。正确选 A：核心是防止长内容中途注意力崩盘，用迷你小转折和提前预判读者反驳把人锁回轨道。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 3 关 · 35mm 胶片换卷与“你可能会说”</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          好莱坞早期 35mm 胶片换卷逼出的「八序列法」，和罗辑思维每 800 字插“你可能会说”，底层共同点是什么？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>都是把长内容拆成迷你短剧，用小转折和预判反驳锁人。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>都是为了把文章字数硬凑到五千字以上好拿平台的流量。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>都是为了让读者觉得作者读过很多书显得非常有文化感。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Q4 (Correct: B) -->
+      <article class="quiz-card" data-qid="x_q4" data-correct="1"
+        data-fb-pass="直中靶心（行83–94）！绝大多数商业复盘一拿到第 5 步结果就草草收尾吹牛，唯有补齐开头的「拒绝召唤」和第 6 步「付出惨重代价」，可信度才会质变。"
+        data-fb-fail="不是履历不够猛，也不是题材分类问题。正确选 B：删掉了人性最真实的犹豫（拒绝召唤）与拿到初步结果后的惨重代价（第 6 步），读者一眼看出你在吹牛。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 4 关 · 商业故事为什么读着假</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          很多商业案例和个人复盘因果很顺、节奏也不错，为什么读者看完依然觉得假、像硬广？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>因为开头没有放足够震撼的个人履历数据来证明其权威。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>因为删掉了开头的拒绝召唤，以及第6步的惨重代价谷底。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>因为没有按照科幻爱情动作这类传统题材标签精准分类。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Q5 (Correct: C) -->
+      <article class="quiz-card" data-qid="x_q5" data-correct="2"
+        data-fb-pass="吃透「刻度缩放律」（行100–105）！短推和短视频开头绝不能硬塞 15 个节拍，只要压实「预期 → 但是（鸿沟）→ 所以（后果）」三步，开头立刻立住！"
+        data-fb-fail="千万别在 100 字里硬塞 15 节拍或 31 动作，那样必写僵。正确选 C：变的是刻度，骨架没变——短内容走完「预期 → 但是鸿沟 → 所以后果」三步就够了。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 5 关 · 刻度缩放律</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          按原文落地法，写一条 100 字短推或 30 秒短视频开头时，应该怎么套用好莱坞这套百年结构？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>必须把救猫咪十五个节拍按比例全部压缩塞进一百字里。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>先把普罗普三十一个动作按顺序写全，再慢慢删减字数。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>只走预期→但是鸿沟→所以后果三步，比例不变只换刻度。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <!-- SECTION 5: LIVE 5-CHECK REVISION SANDBOX (USING KODA'S OWN ORIGINAL EXAMPLE!) -->
+    <section class="section-block" id="sandbox">
+      <span class="section-label">05 · 原文级「写后 5 检」实时改稿手术台</span>
+      <h2>拿 Koda 原文第 103 行的真实废稿，亲手过完 5 条体检检查表</h2>
+      <p>
+        下面直接复用原文「聊新工具装插件变慢」的普通流水账，再顺手补成一篇完整短复盘。依次点下 Koda 原文第 113–117 行的<strong>5 条写后检查表</strong>，看一条没人看的平稿如何一步步长出预期张力：
+      </p>
+
+      <div class="sandbox-box">
+        <div class="trust-bar-wrap">
+          <div class="trust-meta">
+            <strong>读者预期锁定与滑到底指数</strong>
+            <span class="trust-score" id="trust-score">18%</span>
+          </div>
+          <div class="trust-track" aria-hidden="true">
+            <div class="trust-fill" id="trust-fill"></div>
+          </div>
+        </div>
+
+        <div class="viewer-thought" id="viewer-thought" aria-live="polite"
+             data-thoughts='["读者反应（18%）：「满篇然后、像说明书流水账，扫一眼直接划走。」","读者反应（36%）：「咦，本来以为装齐最省事，结果全白写了？马上停下来看怎么回事！」","读者反应（54%）：「没有然后了，每句都是因为那样引出意外，读起来像滑滑梯。」","读者反应（72%）：「中点突然推翻“不是工具差，是自己堆爆了常驻规则”，有反转爽感！」","读者反应（88%）：「写了自己当初懒得看文档（拒绝召唤）+ 白熬三晚踩坑（第6步代价），太真实了！」","读者反应（100%）：「结尾呼应开头且彻底改写了我对插件的认知，立刻收藏转发！」"]'>
+          读者反应（18%）：「满篇然后、像说明书流水账，扫一眼直接划走。」
+        </div>
+
+        <div class="script-stage" aria-label="原文写后5检手术台">
+          <p class="script-line" data-line="x1"
+             data-before="①【开头平铺】我最近用了一个新工具，它功能很多，大家用的时候要注意。"
+             data-after="①【检查1·马梅特3问+预期落差】本来以为把插件全装齐最省事，结果越配它越慢——翻完官方文档才发现，前面堆的几千字规则全白写了。">
+            ①【开头平铺】我最近用了一个新工具，它功能很多，大家用的时候要注意。
+          </p>
+          <p class="script-line" data-line="x2"
+             data-before="②【然后流水账】然后我把所有热门插件全装上了，然后发现响应越来越慢，然后决定卸载重来。"
+             data-after="②【检查2·砍“然后”换但是/所以】因为怕漏功能，我一口气装了二十多个插件；但是越配系统越卡，所以最后被迫逐行翻底层的规则上限文档。">
+            ②【然后流水账】然后我把所有热门插件全装上了，然后发现响应越来越慢，然后决定卸载重来。
+          </p>
+          <p class="script-line" data-line="x3"
+             data-before="③【平铺到底无中点】后来我把没用的插件删掉几个，速度就恢复正常了，体验挺好。"
+             data-after="③【检查3·50%中点明显转向】你可能会说“那少装几个不就行了？”——但是真正坑人的不是数量，而是常驻规则一超上限就会静默截断，你以为在增强它，其实正亲手废掉它。">
+            ③【平铺到底无中点】后来我把没用的插件删掉几个，速度就恢复正常了，体验挺好。
+          </p>
+          <p class="script-line" data-line="x4"
+             data-before="④【一路起飞像吹牛】学会做减法之后，现在我每天效率翻倍，配置系统轻松无比。"
+             data-after="④【检查4·补拒绝召唤+第6步代价】说实话当初别人劝我别乱装，我嫌麻烦懒得改（拒绝召唤）；直到连续三晚输出全跑偏、差点把整个项目重写（第6步代价），才痛下狠手做减法。">
+            ④【一路起飞像吹牛】学会做减法之后，现在我每天效率翻倍，配置系统轻松无比。
+          </p>
+          <p class="script-line" data-line="x5"
+             data-before="⑤【平淡收尾】总之合理配置工具很重要，希望我的经验能帮到大家。"
+             data-after="⑤【检查5·情绪认知翻面+首尾呼应】现在我只留 3 个真正干活的核心规则：不是装得越多越省事，删掉多余的那一刻，工具才真正开始替你干活。">
+            ⑤【平淡收尾】总之合理配置工具很重要，希望我的经验能帮到大家。
+          </p>
+        </div>
+
+        <div class="cut-buttons">
+          <button type="button" class="cut-btn" data-cut="x1" aria-pressed="false">
+            <span>检查 1：开头答出马梅特 3 问 + 写出预期与现实落差</span>
+            <span class="cut-pill">点击体检</span>
+          </button>
+          <button type="button" class="cut-btn" data-cut="x2" aria-pressed="false">
+            <span>检查 2：把偷懒接的“然后”全部改造成“但是 / 所以”</span>
+            <span class="cut-pill">点击体检</span>
+          </button>
+          <button type="button" class="cut-btn" data-cut="x3" aria-pressed="false">
+            <span>检查 3：在全篇一半位置加入“你可能会说 + 但是”中点转向</span>
+            <span class="cut-pill">点击体检</span>
+          </button>
+          <button type="button" class="cut-btn" data-cut="x4" aria-pressed="false">
+            <span>检查 4：补全「拒绝召唤（当初犯懒）」与第 6 步「付出代价」</span>
+            <span class="cut-pill">点击体检</span>
+          </button>
+          <button type="button" class="cut-btn" data-cut="x5" aria-pressed="false">
+            <span>检查 5：核验每小节情绪/想法是否正负翻面并呼应开头</span>
+            <span class="cut-pill">点击体检</span>
+          </button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="apply-all-cuts">一键跑完 5 项写后体检</button>
+          <button type="button" class="btn btn-secondary" id="reset-cuts">退回流水账原稿</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: VOICE EXAM LOOP -->
+    <section class="section-block" id="voice-exam">
+      <span class="section-label">06 · 回到对话 · 60 秒语音验真（考完才算真长进脑子）</span>
+      <h2>眼睛看透 2 张大图 + 10 齿轮后，回对话语音答这 3 题</h2>
+      <div class="card-white" id="x-voice-prompts">
+        <ol class="check-list">
+          <li><span class="check-num">1</span><div><strong>【区分野蛮与精密】</strong>用自己的大白话讲清：「激励事件」和「第一幕转折点」差在哪？为什么只写前者故事就推不动？</div></li>
+          <li><span class="check-num">2</span><div><strong>【破解套路僵硬】</strong>为什么 Koda 自己 200 万爆文塞进 AI 质检机会被拦 23 处违规？那框架到底应该在写稿的哪一步用？</div></li>
+          <li><span class="check-num">3</span><div><strong>【现场缩放改造】</strong>随口拿你最近遇到的一件真实小事，用「本来以为（预期）→ 但是/结果（鸿沟）→ 所以（后果）」30 秒内说成 2 句话。</div></li>
+        </ol>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" data-copy-target="x-voice-prompts">一键复制 3 道原典通关题</button>
+        <a class="btn btn-secondary" href="./x-original-cheatsheet.html">打开一页 10 齿轮速查卡</a>
+      </div>
+    </section>
+
+    <!-- SECTION 7: COLLAPSED FULL LINE INDEX -->
+    <section class="section-block accordion" aria-labelledby="archive-heading">
+      <span class="section-label">07 · 原典备查折叠区</span>
+      <h2 id="archive-heading">原文历史铁证时间轴 &amp; 评论区反面样本</h2>
+      <details>
+        <summary>展开查看：原文引用的 100 年编剧工程时间轴（1928–2011）</summary>
+        <div class="details-body">
+          <p><strong>1928</strong> 普罗普《民间故事形态学》（7 角色功能 / 31 动作顺序不乱）→ <strong>1940s</strong> 冯内古特《故事的形状》（“坑里的人”曲线）→ <strong>1949</strong> 坎贝尔《千面英雄》（英雄之旅）→ <strong>1979</strong> 悉德·菲尔德《电影剧本写作基础》（三幕 25/50/25）→ <strong>1985/1992</strong> 沃格勒 7 页备忘录 / 《作家的旅程》（12 步含拒绝召唤）→ <strong>1991/1997</strong> 肯·亚当斯 / 皮克斯 6 句故事脊梁 → <strong>1997</strong> 罗伯特·麦基《故事》（正负翻面与鸿沟）→ <strong>2003</strong> 丹·哈蒙洛杉矶 5 分钟地下淘汰赛（8 步故事圈含第 6 步代价）→ <strong>2004</strong> 弗兰克·丹尼尔 / 保罗·古利诺（八序列法）→ <strong>2005</strong> 布莱克·斯奈德《救猫咪》（15 节拍百分比 + 10 类型）&amp; 大卫·马梅特全大写 3 问备忘录 → <strong>2007</strong> 约翰·特鲁比《故事解剖》（反机械填空）→ <strong>2011</strong> 特雷·帕克 NYU 演讲（禁“然后”只用“但是/所以”）&amp; 《6 Days to Air》。</p>
+        </div>
+      </details>
+      <details>
+        <summary>展开查看：原文评论区暴露的唯一暗伤（反面实证）</summary>
+        <div class="details-body">
+          <p>前排高赞评论 Rocky（<code>@SuperWaLLEAI</code>）直言：<em>“虽然过程中多次怀疑是 AI 稿，还是被套路的看完了，这个套路可以学。”</em></p>
+          <p><strong>核心警醒</strong>：这套预期工程结构对“锁住人滑到底（完播）”有物理级统治力；但如果不守住<strong>「初稿合框用真人语气与亲身痛感写」</strong>，观众看穿套路后只会觉得“写得聪明”，不会产生真正的人格信任。</p>
+        </div>
+      </details>
+    </section>
+
+    <footer class="footer-note">
+      纯原典速学课 · 完整拆解 Koda（<code>@wadezone</code>）2026-12-08 推特长文（5,484 字）· <a href="./x-original-cheatsheet.html">前往一页 10 齿轮速查卡</a>
+    </footer>
+  </main>
+
+  <script>
+/* ==========================================================================
+   Reusable Interactive Learning Engine (Quiz + Trust Sandbox + Canvas Card)
+   Offline-first, zero dependencies, localStorage progress persistence
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const STORAGE_KEY =
+    (document.body && document.body.getAttribute("data-storage-key")) ||
+    "yuxi_teach_human_soul_v1";
+
+  function loadState() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveState(patch) {
+    try {
+      const next = Object.assign(loadState(), patch);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      return next;
+    } catch {
+      return patch;
+    }
+  }
+
+  function showToast(msg) {
+    let el = document.getElementById("course-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "course-toast";
+      el.className = "toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  // Fallback for hiding compact top-bar when scroll-state query is unsupported
+  if (typeof CSS === "undefined" || !CSS.supports("container-type", "scroll-state")) {
+    const bar = document.querySelector(".top-bar");
+    let lastY = window.scrollY;
+    window.addEventListener(
+      "scroll",
+      () => {
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const y = Math.max(0, Math.min(window.scrollY, maxY));
+        if (y === lastY) return;
+        if (bar) bar.classList.toggle("is-hidden", y > lastY && y > bar.offsetHeight + 12);
+        lastY = y;
+      },
+      { passive: true }
+    );
+  }
+
+  // 1. Segmented Shell Switcher (X Shell vs WeChat Channels Soul)
+  const segButtons = document.querySelectorAll("[data-shell-switch]");
+  if (segButtons.length) {
+    segButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-shell-switch");
+        segButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        document.querySelectorAll(".bone-mode").forEach((el) => {
+          el.classList.toggle("is-hidden", el.getAttribute("data-mode") !== mode);
+        });
+      });
+    });
+  }
+
+  // 2. Progress Bar Computation
+  function updateOverallProgress() {
+    const fill = document.getElementById("overall-progress");
+    if (!fill) return;
+    const state = loadState();
+    const quizCards = document.querySelectorAll(".quiz-card");
+    const cutBtns = document.querySelectorAll(".cut-btn");
+    const total = quizCards.length + cutBtns.length;
+    if (!total) return;
+
+    const answered = Object.keys(state.quizzes || {}).length;
+    const cuts = Object.keys(state.cuts || {}).filter((k) => state.cuts[k]).length;
+    const pct = Math.min(100, Math.round(((answered + cuts) / total) * 100));
+    fill.style.width = pct + "%";
+
+    const scoreEl = document.getElementById("quiz-score-summary");
+    if (scoreEl && quizCards.length) {
+      let correct = 0;
+      quizCards.forEach((card) => {
+        const qid = card.getAttribute("data-qid");
+        const correctIdx = card.getAttribute("data-correct");
+        if (state.quizzes && String(state.quizzes[qid]) === String(correctIdx)) {
+          correct++;
+        }
+      });
+      scoreEl.textContent = `已完成 ${answered}/${quizCards.length} 题 · 首答命中 ${correct} 题`;
+    }
+  }
+
+  // 3. Quiz Engine (Test-first slap feedback, equal-length choices)
+  const quizCards = document.querySelectorAll(".quiz-card");
+  const initialState = loadState();
+
+  function renderQuizResult(card, chosenIdx) {
+    const correctIdx = card.getAttribute("data-correct");
+    const isRight = String(chosenIdx) === String(correctIdx);
+    const opts = card.querySelectorAll(".quiz-opt");
+    const fb = card.querySelector(".quiz-feedback");
+    const status = card.querySelector(".quiz-status");
+
+    opts.forEach((opt) => {
+      const idx = opt.getAttribute("data-idx");
+      opt.disabled = true;
+      opt.classList.remove("is-correct", "is-wrong");
+      if (idx === correctIdx) opt.classList.add("is-correct");
+      if (idx === String(chosenIdx) && !isRight) opt.classList.add("is-wrong");
+    });
+
+    if (fb) {
+      const rightText = card.getAttribute("data-fb-pass") || "";
+      const wrongText = card.getAttribute("data-fb-fail") || "";
+      fb.innerHTML = isRight
+        ? `<strong>命中底层骨头。</strong> ${rightText}`
+        : `<strong>踩坑预警。</strong> ${wrongText}`;
+      fb.className = "quiz-feedback show " + (isRight ? "fb-pass" : "fb-fail");
+    }
+    if (status) {
+      status.textContent = isRight ? "已过关" : "已拆穿盲区";
+      status.style.color = isRight ? "var(--pass-ink)" : "var(--danger-ink)";
+    }
+  }
+
+  quizCards.forEach((card) => {
+    const qid = card.getAttribute("data-qid");
+    if (initialState.quizzes && initialState.quizzes[qid] !== undefined) {
+      renderQuizResult(card, initialState.quizzes[qid]);
+    }
+    card.querySelectorAll(".quiz-opt").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        const chosen = opt.getAttribute("data-idx");
+        const st = loadState();
+        const quizzes = Object.assign({}, st.quizzes || {});
+        quizzes[qid] = chosen;
+        saveState({ quizzes });
+        renderQuizResult(card, chosen);
+        updateOverallProgress();
+      });
+    });
+  });
+
+  const resetQuizBtn = document.getElementById("reset-quizzes-btn");
+  if (resetQuizBtn) {
+    resetQuizBtn.addEventListener("click", () => {
+      saveState({ quizzes: {} });
+      quizCards.forEach((card) => {
+        card.querySelectorAll(".quiz-opt").forEach((opt) => {
+          opt.disabled = false;
+          opt.classList.remove("is-correct", "is-wrong");
+        });
+        const fb = card.querySelector(".quiz-feedback");
+        if (fb) fb.className = "quiz-feedback";
+        const st = card.querySelector(".quiz-status");
+        if (st) {
+          st.textContent = "待作答";
+          st.style.color = "var(--ink-muted)";
+        }
+      });
+      updateOverallProgress();
+      showToast("已重置 5 关考题，可重新裸考");
+    });
+  }
+
+  // 4. 30-Second Live Script Surgery Sandbox
+  const cutBtns = document.querySelectorAll(".cut-btn");
+  const trustFill = document.getElementById("trust-fill");
+  const trustScore = document.getElementById("trust-score");
+  const viewerThought = document.getElementById("viewer-thought");
+
+  const DEFAULT_THOUGHTS = [
+    "观众内心（18%）：「又是一个报店名吹环境的广告，第 2 秒手指已经划走了。」",
+    "观众内心（36%）：「咦，开场直接把客人挑好的货退回去了？先停 3 秒看看发生啥了。」",
+    "观众内心（54%）：「废话砍干净了，点进来就知道是为了怕被套路办卡，有点意思。」",
+    "观众内心（72%）：「哈哈这不就是我吗！我也最怕一坐下喝杯水就被按着推卡。」",
+    "观众内心（88%）：「房租压力和以前硬推客跑光都敢说实话，这老板不是托儿，是实在人。」",
+    "观众内心（100%）：「不买东西也能坐着喝温水！立马转给闺蜜：周末去观音桥这家歇会儿。」"
+  ];
+  let THOUGHTS = DEFAULT_THOUGHTS;
+  if (viewerThought && viewerThought.getAttribute("data-thoughts")) {
+    try {
+      const parsed = JSON.parse(viewerThought.getAttribute("data-thoughts"));
+      if (Array.isArray(parsed) && parsed.length >= 2) THOUGHTS = parsed;
+    } catch {}
+  }
+
+  function refreshSandbox() {
+    if (!cutBtns.length) return;
+    const st = loadState();
+    const cuts = st.cuts || {};
+    let activeCount = 0;
+
+    cutBtns.forEach((btn) => {
+      const key = btn.getAttribute("data-cut");
+      const active = Boolean(cuts[key]);
+      if (active) activeCount++;
+      btn.setAttribute("aria-pressed", String(active));
+      const pill = btn.querySelector(".cut-pill");
+      if (pill) pill.textContent = active ? "已落刀" : "点击动刀";
+
+      const line = document.querySelector(`[data-line="${key}"]`);
+      if (line) {
+        line.textContent = active
+          ? line.getAttribute("data-after")
+          : line.getAttribute("data-before");
+        line.classList.toggle("is-upgraded", active);
+      }
+    });
+
+    const scores = [18, 36, 54, 72, 88, 100];
+    const score = scores[Math.min(activeCount, scores.length - 1)];
+
+    if (trustFill) {
+      trustFill.style.width = score + "%";
+      trustFill.style.background =
+        score >= 88 ? "var(--pass-ink)" : score >= 54 ? "var(--accent)" : "var(--danger-ink)";
+    }
+    if (trustScore) {
+      trustScore.textContent = score + "%";
+      trustScore.className =
+        "trust-score " + (score >= 88 ? "is-high" : score >= 54 ? "is-mid" : "");
+    }
+    if (viewerThought) {
+      viewerThought.textContent = THOUGHTS[Math.min(activeCount, THOUGHTS.length - 1)];
+      viewerThought.className =
+        "viewer-thought " + (score >= 88 ? "is-high" : score >= 54 ? "is-mid" : "");
+    }
+    updateOverallProgress();
+  }
+
+  cutBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-cut");
+      const st = loadState();
+      const cuts = Object.assign({}, st.cuts || {});
+      cuts[key] = !cuts[key];
+      saveState({ cuts });
+      refreshSandbox();
+    });
+  });
+
+  const applyAllCutsBtn = document.getElementById("apply-all-cuts");
+  if (applyAllCutsBtn) {
+    applyAllCutsBtn.addEventListener("click", () => {
+      const cuts = {};
+      cutBtns.forEach((b) => (cuts[b.getAttribute("data-cut")] = true));
+      saveState({ cuts });
+      refreshSandbox();
+      showToast("5 刀全部落定，信任血条满格");
+    });
+  }
+
+  const resetCutsBtn = document.getElementById("reset-cuts");
+  if (resetCutsBtn) {
+    resetCutsBtn.addEventListener("click", () => {
+      saveState({ cuts: {} });
+      refreshSandbox();
+      showToast("已恢复流水账原稿");
+    });
+  }
+
+  // 5. Copy Buttons
+  document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const targetId = btn.getAttribute("data-copy-target");
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const text = el.innerText || el.value || "";
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast("已复制到剪贴板，可直接发微信/开拍");
+      } catch {
+        showToast("请长按上方文字手动复制");
+      }
+    });
+  });
+
+  // 6. Canvas Receipt Generator (1080x1440 Apple Minimalist Card -> <img> for WeChat long-press)
+  const genReceiptBtn = document.getElementById("gen-receipt-btn");
+  const overlay = document.getElementById("receipt-overlay");
+  const closeOverlayBtn = document.getElementById("close-receipt-btn");
+
+  function wrapLines(ctx, text, maxWidth) {
+    const lines = [];
+    let current = "";
+    for (const ch of text) {
+      if (ctx.measureText(current + ch).width > maxWidth) {
+        lines.push(current);
+        current = ch;
+      } else {
+        current += ch;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  if (genReceiptBtn && overlay) {
+    genReceiptBtn.addEventListener("click", () => {
+      const nameInput = document.getElementById("learner-name");
+      const actionSelect = document.getElementById("tomorrow-action");
+      const name = (nameInput && nameInput.value.trim()) || "实拍执行人";
+      const action =
+        (actionSelect && actionSelect.value) || "明天上午在天和里按 4 镜拍单实拍首条 A 动线";
+
+      const st = loadState();
+      const quizDone = Object.keys(st.quizzes || {}).length;
+      const cutDone = Object.keys(st.cuts || {}).filter((k) => st.cuts[k]).length;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1440;
+      const ctx = canvas.getContext("2d");
+
+      // Background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 1080, 1440);
+
+      // Subtle top accent bar
+      const grad = ctx.createLinearGradient(0, 0, 1080, 0);
+      grad.addColorStop(0, "#0071e3");
+      grad.addColorStop(1, "#5e5ce6");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 14);
+
+      const kickerTxt =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-kicker")) ||
+        "LESSON 0001 · 视频号人性骨架通关回执";
+      const title1 =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-title1")) ||
+        "去壳留魂：从广告对手";
+      const title2 =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-title2")) ||
+        "变成观众愿意帮的自己人";
+      const mottoTxt =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-motto")) ||
+        "完美无瑕的商家拒绝参与；唯有先善待人、先露戒心、敢亮真代价的活人，才配让陌生人变成帮你的自己人。";
+      const pillSummary =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-tags")) ||
+        "救猫咪 · 拒绝召唤 · 付出代价 · 马梅特3问";
+
+      // Kicker
+      ctx.fillStyle = "#0071e3";
+      ctx.font = '600 28px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(kickerTxt, 84, 128);
+
+      // Title
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = '700 62px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(title1, 84, 224);
+      ctx.fillText(title2, 84, 306);
+
+      // Hairline
+      ctx.strokeStyle = "#e5e5ea";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(84, 366);
+      ctx.lineTo(996, 366);
+      ctx.stroke();
+
+      // Learner & Stats Card
+      ctx.fillStyle = "#f5f5f7";
+      ctx.beginPath();
+      ctx.roundRect(84, 412, 912, 236, 28);
+      ctx.fill();
+
+      ctx.fillStyle = "#6e6e73";
+      ctx.font = '500 28px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("通关执行人", 128, 474);
+      ctx.fillText("实测训练进度", 420, 474);
+
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = '700 44px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(name, 128, 542);
+      ctx.fillStyle = "#1e8e3e";
+      ctx.font = '700 38px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(`打脸考题 ${quizDone}/5 · 推演 ${cutDone}/5`, 420, 540);
+
+      ctx.fillStyle = "#6e6e73";
+      ctx.font = '500 23px "PingFang SC", "Microsoft YaHei", sans-serif';
+      const today = new Date().toISOString().slice(0, 10);
+      ctx.fillText(`完成日期：${today}  |  ${pillSummary}`, 128, 608);
+
+      // Core Motto Block
+      ctx.fillStyle = "#eef5ff";
+      ctx.beginPath();
+      ctx.roundRect(84, 692, 912, 260, 28);
+      ctx.fill();
+
+      ctx.fillStyle = "#0071e3";
+      ctx.font = '700 30px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("已刻进肌肉的 1 句真源", 128, 756);
+
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = '600 38px "PingFang SC", "Microsoft YaHei", sans-serif';
+      const mottoLines = wrapLines(ctx, mottoTxt, 824);
+      mottoLines.forEach((line, i) => ctx.fillText(line, 128, 822 + i * 56));
+
+      // Tomorrow Action Block
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#d2d2d7";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(84, 996, 912, 250, 28);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#1e8e3e";
+      ctx.font = '700 30px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("明天立刻落地的 1 个实拍微动作", 128, 1060);
+
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = '600 38px "PingFang SC", "Microsoft YaHei", sans-serif';
+      const actLines = wrapLines(ctx, action, 824);
+      actLines.forEach((line, i) => ctx.fillText(line, 128, 1128 + i * 56));
+
+      // Footer
+      ctx.fillStyle = "#6e6e73";
+      ctx.font = '500 26px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("御玺法尔 · 视频号 V6.5 人性参与引擎 · 实拍拿结果", 84, 1360);
+
+      const img = document.getElementById("receipt-img");
+      if (img) img.src = canvas.toDataURL("image/png");
+      const toastEl = document.getElementById("course-toast");
+      if (toastEl) toastEl.classList.remove("show");
+      overlay.classList.add("show");
+    });
+  }
+
+  if (closeOverlayBtn && overlay) {
+    closeOverlayBtn.addEventListener("click", () => overlay.classList.remove("show"));
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.remove("show");
+    });
+  }
+
+  // Init
+  refreshSandbox();
+  updateOverallProgress();
+})();
+
+</script>
+</body>
+</html>
