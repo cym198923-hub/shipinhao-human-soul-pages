@@ -1128,7 +1128,9 @@ tr:last-child td {
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "yuxi_teach_human_soul_v1";
+  const STORAGE_KEY =
+    (document.body && document.body.getAttribute("data-storage-key")) ||
+    "yuxi_teach_human_soul_v1";
 
   function loadState() {
     try {
@@ -1303,7 +1305,7 @@ tr:last-child td {
   const trustScore = document.getElementById("trust-score");
   const viewerThought = document.getElementById("viewer-thought");
 
-  const THOUGHTS = [
+  const DEFAULT_THOUGHTS = [
     "观众内心（18%）：「又是一个报店名吹环境的广告，第 2 秒手指已经划走了。」",
     "观众内心（36%）：「咦，开场直接把客人挑好的货退回去了？先停 3 秒看看发生啥了。」",
     "观众内心（54%）：「废话砍干净了，点进来就知道是为了怕被套路办卡，有点意思。」",
@@ -1311,6 +1313,13 @@ tr:last-child td {
     "观众内心（88%）：「房租压力和以前硬推客跑光都敢说实话，这老板不是托儿，是实在人。」",
     "观众内心（100%）：「不买东西也能坐着喝温水！立马转给闺蜜：周末去观音桥这家歇会儿。」"
   ];
+  let THOUGHTS = DEFAULT_THOUGHTS;
+  if (viewerThought && viewerThought.getAttribute("data-thoughts")) {
+    try {
+      const parsed = JSON.parse(viewerThought.getAttribute("data-thoughts"));
+      if (Array.isArray(parsed) && parsed.length >= 2) THOUGHTS = parsed;
+    } catch {}
+  }
 
   function refreshSandbox() {
     if (!cutBtns.length) return;
@@ -1462,16 +1471,32 @@ tr:last-child td {
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1080, 14);
 
+      const kickerTxt =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-kicker")) ||
+        "LESSON 0001 · 视频号人性骨架通关回执";
+      const title1 =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-title1")) ||
+        "去壳留魂：从广告对手";
+      const title2 =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-title2")) ||
+        "变成观众愿意帮的自己人";
+      const mottoTxt =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-motto")) ||
+        "完美无瑕的商家拒绝参与；唯有先善待人、先露戒心、敢亮真代价的活人，才配让陌生人变成帮你的自己人。";
+      const pillSummary =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-tags")) ||
+        "救猫咪 · 拒绝召唤 · 付出代价 · 马梅特3问";
+
       // Kicker
       ctx.fillStyle = "#0071e3";
       ctx.font = '600 28px "PingFang SC", "Microsoft YaHei", sans-serif';
-      ctx.fillText("LESSON 0001 · 视频号人性骨架通关回执", 84, 128);
+      ctx.fillText(kickerTxt, 84, 128);
 
       // Title
       ctx.fillStyle = "#1d1d1f";
       ctx.font = '700 62px "PingFang SC", "Microsoft YaHei", sans-serif';
-      ctx.fillText("去壳留魂：从广告对手", 84, 224);
-      ctx.fillText("变成观众愿意帮的自己人", 84, 306);
+      ctx.fillText(title1, 84, 224);
+      ctx.fillText(title2, 84, 306);
 
       // Hairline
       ctx.strokeStyle = "#e5e5ea";
@@ -1497,12 +1522,12 @@ tr:last-child td {
       ctx.fillText(name, 128, 542);
       ctx.fillStyle = "#1e8e3e";
       ctx.font = '700 38px "PingFang SC", "Microsoft YaHei", sans-serif';
-      ctx.fillText(`打脸考题 ${quizDone}/5 · 手术刀 ${cutDone}/5`, 420, 540);
+      ctx.fillText(`打脸考题 ${quizDone}/5 · 推演 ${cutDone}/5`, 420, 540);
 
       ctx.fillStyle = "#6e6e73";
       ctx.font = '500 23px "PingFang SC", "Microsoft YaHei", sans-serif';
       const today = new Date().toISOString().slice(0, 10);
-      ctx.fillText(`完成日期：${today}  |  救猫咪 · 拒绝召唤 · 付出代价 · 马梅特3问`, 128, 608);
+      ctx.fillText(`完成日期：${today}  |  ${pillSummary}`, 128, 608);
 
       // Core Motto Block
       ctx.fillStyle = "#eef5ff";
@@ -1516,11 +1541,7 @@ tr:last-child td {
 
       ctx.fillStyle = "#1d1d1f";
       ctx.font = '600 38px "PingFang SC", "Microsoft YaHei", sans-serif';
-      const mottoLines = wrapLines(
-        ctx,
-        "完美无瑕的商家拒绝参与；唯有先善待人、先露戒心、敢亮真代价的活人，才配让陌生人变成帮你的自己人。",
-        824
-      );
+      const mottoLines = wrapLines(ctx, mottoTxt, 824);
       mottoLines.forEach((line, i) => ctx.fillText(line, 128, 822 + i * 56));
 
       // Tomorrow Action Block

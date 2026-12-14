@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 0002 · 36 分钟高维深悟 × 108 条最反常识 Top 10 核弹洞察</title>
+  <style>
+/* ==========================================================================
+   Apple 0.01% Minimalist + Tufte Course Design System (Shared Asset)
+   Mobile-first (390x844), offline-safe, WCAG-compliant rem typography & print
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-card: #f5f5f7;
+  --bg-elevated: #fbfbfd;
+  --ink-primary: #1d1d1f;
+  --ink-body: #424245;
+  --ink-muted: #6e6e73;
+  --border-hairline: #e5e5ea;
+  --border-strong: #d2d2d7;
+  --accent: #0071e3;
+  --accent-indigo: #5e5ce6;
+  --accent-soft: #eef5ff;
+  --danger-ink: #d70015;
+  --danger-bg: #fff2f2;
+  --danger-border: #ffd1d5;
+  --pass-ink: #1e8e3e;
+  --pass-bg: #f0faf2;
+  --pass-border: #c5e8ce;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  container-type: scroll-state;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-align: start;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Compact top bar (< 12% viewport height), hides gently on scroll down */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--border-hairline);
+  transition: transform 0.25s ease;
+}
+
+@container scroll-state((scrolled: bottom) and (scrollable: top)) {
+  .top-bar {
+    transform: translateY(-100%);
+  }
+}
+
+.top-bar.is-hidden:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+.top-bar:focus-within {
+  transform: none;
+}
+
+.top-bar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0.65rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand-tag {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-indigo));
+  flex-shrink: 0;
+}
+
+.top-links {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.nav-pill {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  min-block-size: 2rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-pill:hover {
+  background: #dfeeff;
+}
+
+.progress-strip {
+  height: 3px;
+  width: 100%;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-indigo));
+  transition: width 0.35s ease;
+}
+
+/* Main reading column */
+.page-shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1.1rem 4.5rem;
+}
+
+:target {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Typography */
+h1, h2, h3 {
+  color: var(--ink-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-wrap: balance;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+}
+
+h3 {
+  font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.2rem);
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+p {
+  margin: 0 0 0.9rem;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* Hero & Kicker */
+.hero {
+  padding: 1rem 0 1.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 1.75rem;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.hero-lead {
+  font-size: 1.0625rem;
+  color: var(--ink-body);
+  line-height: 1.6;
+  margin-bottom: 1.15rem;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.meta-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+}
+
+/* Cards & Sections */
+.section-block {
+  margin-bottom: 2.25rem;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.card-white {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-subtle);
+  margin-bottom: 1rem;
+}
+
+.callout {
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  margin: 1rem 0;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-card);
+}
+
+.callout-accent {
+  background: var(--accent-soft);
+  border-color: #cde3ff;
+  color: var(--ink-primary);
+}
+
+.callout-danger {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--ink-primary);
+}
+
+.callout-pass {
+  background: var(--pass-bg);
+  border-color: var(--pass-border);
+  color: var(--ink-primary);
+}
+
+/* Visual Diagram Container */
+.diagram-frame {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  margin: 1rem 0 1.25rem;
+  overflow: hidden;
+}
+
+.diagram-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.diagram-caption {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  margin-top: 0.7rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-hairline);
+  margin-bottom: 0;
+}
+
+/* Segmented Switch (X Shell vs WeChat Channels Soul) */
+.segment-control {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.35rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.segment-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.6rem 0.75rem;
+  min-block-size: 2.6rem;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.segment-btn[aria-pressed="true"] {
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Comparison Grid */
+.bone-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.bone-item {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.05rem;
+}
+
+.bone-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.bone-title {
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-size: 1rem;
+}
+
+.bone-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--ink-muted);
+}
+
+.bone-badge-blue {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.bone-badge-red {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+.bone-why {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.55rem;
+}
+
+.bone-mode {
+  font-size: 0.9375rem;
+  color: var(--ink-primary);
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  margin: 0;
+}
+
+.bone-mode[data-mode="x"] {
+  border-left: 3px solid var(--ink-muted);
+}
+
+.bone-mode[data-mode="wx"] {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Quiz Module (Equal-length options, thumb-friendly) */
+.quiz-card {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  margin-bottom: 1.15rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.quiz-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.quiz-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.quiz-scenario {
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.95rem;
+  font-size: 0.9375rem;
+  color: var(--ink-primary);
+  margin-bottom: 0.9rem;
+  border-left: 3px solid var(--border-strong);
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.quiz-opt {
+  appearance: none;
+  width: 100%;
+  text-align: start;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  min-block-size: 3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  transition: border-color 0.18s, background 0.18s, transform 0.12s;
+}
+
+.quiz-opt:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: #f8fbff;
+}
+
+.quiz-opt:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.opt-key {
+  flex-shrink: 0;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.05rem;
+}
+
+.quiz-opt.is-correct {
+  background: var(--pass-bg);
+  border-color: var(--pass-ink);
+}
+
+.quiz-opt.is-correct .opt-key {
+  background: var(--pass-ink);
+  color: #ffffff;
+}
+
+.quiz-opt.is-wrong {
+  background: var(--danger-bg);
+  border-color: var(--danger-ink);
+}
+
+.quiz-opt.is-wrong .opt-key {
+  background: var(--danger-ink);
+  color: #ffffff;
+}
+
+.quiz-feedback {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  display: none;
+}
+
+.quiz-feedback.show {
+  display: block;
+}
+
+.quiz-feedback.fb-pass {
+  background: var(--pass-bg);
+  border: 1px solid var(--pass-border);
+  color: var(--ink-primary);
+}
+
+.quiz-feedback.fb-fail {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--ink-primary);
+}
+
+/* Surgery Sandbox Simulator */
+.sandbox-box {
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.trust-bar-wrap {
+  margin-bottom: 1rem;
+}
+
+.trust-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.trust-score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--danger-ink);
+}
+
+.trust-score.is-mid {
+  color: var(--accent);
+}
+
+.trust-score.is-high {
+  color: var(--pass-ink);
+}
+
+.trust-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+
+.trust-fill {
+  height: 100%;
+  width: 18%;
+  border-radius: 999px;
+  background: var(--danger-ink);
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.viewer-thought {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.875rem;
+  color: var(--ink-primary);
+  margin-bottom: 1rem;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.viewer-thought.is-mid {
+  background: var(--accent-soft);
+  border-color: #cde3ff;
+}
+
+.viewer-thought.is-high {
+  background: var(--pass-bg);
+  border-color: var(--pass-border);
+}
+
+.script-stage {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--ink-primary);
+}
+
+.script-line {
+  margin: 0 0 0.45rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 8px;
+  transition: background 0.25s;
+}
+
+.script-line:last-child {
+  margin-bottom: 0;
+}
+
+.script-line.is-upgraded {
+  background: #ffffff;
+  border-left: 3px solid var(--pass-ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.cut-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cut-btn {
+  appearance: none;
+  font-family: inherit;
+  text-align: start;
+  background: var(--bg-canvas);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  min-block-size: 2.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+  font-weight: 500;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.cut-btn:hover {
+  border-color: var(--accent);
+}
+
+.cut-btn[aria-pressed="true"] {
+  background: var(--pass-bg);
+  border-color: var(--pass-ink);
+  color: var(--pass-ink);
+  font-weight: 600;
+}
+
+.cut-pill {
+  font-size: 0.75rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.cut-btn[aria-pressed="true"] .cut-pill {
+  background: var(--pass-ink);
+  color: #ffffff;
+}
+
+/* Native Details Accordion (Modern Web Guidance compliant) */
+.accordion details {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  margin-bottom: 0.65rem;
+  overflow: hidden;
+}
+
+.accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary::before {
+  content: "";
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  flex-shrink: 0;
+  border-right: 2px solid var(--ink-muted);
+  border-bottom: 2px solid var(--ink-muted);
+  transform: rotate(-45deg);
+  margin-right: 0.15rem;
+}
+
+.accordion details[open] > summary::before {
+  transform: rotate(45deg);
+  border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .accordion summary::before {
+    transition: transform 0.2s ease;
+  }
+}
+
+.details-body {
+  padding: 0 1rem 1rem 2.15rem;
+  font-size: 0.92rem;
+  color: var(--ink-body);
+}
+
+/* Action Buttons & Inputs */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.7rem 1.25rem;
+  min-block-size: 2.75rem;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  transition: opacity 0.18s, background 0.18s, border-color 0.18s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  border-color: var(--border-hairline);
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+}
+
+.text-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  margin-bottom: 0.7rem;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Receipt Modal Overlay (WeChat long-press friendly) */
+.receipt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(29, 29, 31, 0.72);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.receipt-overlay.show {
+  display: flex;
+}
+
+.receipt-sheet {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.receipt-sheet img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-hairline);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+/* Tables for Cheatsheet */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  margin: 0.85rem 0 1.25rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  background: var(--bg-canvas);
+}
+
+th, td {
+  padding: 0.7rem 0.8rem;
+  text-align: start;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Checklist styling */
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.check-list li {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  font-size: 0.93rem;
+}
+
+.check-num {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 7px;
+  background: var(--ink-primary);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.08rem;
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink-primary);
+  color: #ffffff;
+  font-size: 0.875rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.footer-note {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* Print Stylesheet (Clean 1-page A4 Cheatsheet & Full Lesson Archive) */
+@media print {
+  .top-bar, .no-print, .toast, .receipt-overlay {
+    display: none !important;
+  }
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+    background: #ffffff;
+    color: #000000;
+  }
+  .page-shell {
+    max-width: 100%;
+    padding: 0;
+  }
+  .card, .card-white, .quiz-card, .bone-item {
+    box-shadow: none;
+    break-inside: avoid;
+    border-color: #cccccc;
+  }
+  details::details-content {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+}
+
+</style>
+</head>
+<body data-storage-key="yuxi_teach_lesson0002_v1">
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-tag">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Lesson 0002 · 36 分钟高维深悟</span>
+      </div>
+      <nav class="top-links" aria-label="课程导航">
+        <a class="nav-pill" href="./index.html">第1课</a>
+        <a class="nav-pill" href="./cheatsheet-02.html">一页核弹卡</a>
+        <a class="nav-pill" href="#voice-exam">语音通关</a>
+      </nav>
+    </div>
+    <div class="progress-strip" aria-hidden="true">
+      <div class="progress-fill" id="overall-progress"></div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- HERO -->
+    <section class="hero">
+      <span class="kicker">3 分钟看图抓全局 · 对话语音考过关</span>
+      <h1>36 分钟录音水面下的冰山：未完成张力 × 逆向商业物种 × Top 10 核弹</h1>
+      <p class="hero-lead">
+        彻底跳过录音复述。直刺老师点到为止的底层暗线：<strong>痛点不是焦虑逼单，是爱需要抵达的位置；退路给得越真，拒绝权保留得越死，中高端客反倒越快主动开口问办卡。</strong>
+      </p>
+      <div class="meta-row">
+        <span class="meta-chip">眼睛看图：3 分钟抓骨</span>
+        <span class="meta-chip">高维火力：108 条精选 Top 10 核弹</span>
+        <span class="meta-chip">过关闭环：5 题 + 沙盘 + 3 句语音口述</span>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 3-MINUTE PANORAMIC VISUAL DIAGRAM -->
+    <section class="section-block" id="iceberg-map">
+      <span class="section-label">01 · 第 1 眼全景图（3 分钟眼睛吃透全局）</span>
+      <h2>水面之上 50 分死路 vs 水面之下「点·线·面·体」逆向新物种</h2>
+      <p>
+        普通门店拼命在水面上卷装修、背理念、催办卡，撞在 2026 年消费者「心理抗拒墙」上全军覆没；老师 36 分钟的真正意图，是把竞争拉进<strong>对手因为提成机制根本抄不起的水面下四层</strong>：
+      </p>
+
+      <div class="diagram-frame">
+        <svg viewBox="0 0 680 410" role="img" aria-label="水面之上普通门店50分死路与水面之下点线面体逆向商业物种全景图">
+          <defs>
+            <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#eef5ff" />
+              <stop offset="100%" stop-color="#f5f5f7" />
+            </linearGradient>
+          </defs>
+
+          <!-- Above water: 50-point trap -->
+          <rect x="20" y="16" width="640" height="84" rx="14" fill="#fff2f2" stroke="#ffd1d5" stroke-width="1.5" />
+          <text x="38" y="42" font-size="12.5" font-weight="700" fill="#d70015">水面之上 · 普通门店与外包 50 分死路（观众 2 秒划走）</text>
+          <text x="38" y="67" font-size="13" fill="#424245">精修样板间 → 进门背理念说教 → 导购盯梢推卡 → 放大焦虑逼单 → 触发心理抗拒（0 信任 0 复购）</text>
+          <text x="38" y="88" font-size="11.5" font-weight="600" fill="#d70015">本质：把客户当交易对手 · 审美娱乐消费（哪怕 20 万播也 0 到店）</text>
+
+          <!-- Waterline -->
+          <line x1="20" y1="118" x2="660" y2="118" stroke="#0071e3" stroke-width="2" stroke-dasharray="6 5" />
+          <rect x="236" y="106" width="208" height="24" rx="12" fill="#0071e3" />
+          <text x="340" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">水面分界线 · 退我 → 见人 → 识需</text>
+
+          <!-- Underwater Container -->
+          <rect x="20" y="136" width="640" height="260" rx="16" fill="url(#waterGrad)" stroke="#d2d2d7" stroke-width="1.2" />
+
+          <!-- Layer 1: Point -->
+          <rect x="38" y="152" width="604" height="52" rx="10" fill="#ffffff" stroke="#cde3ff" stroke-width="1.2" />
+          <rect x="48" y="162" width="76" height="32" rx="8" fill="#0071e3" />
+          <text x="86" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">点 · 切口</text>
+          <text x="138" y="175" font-size="13" font-weight="700" fill="#1d1d1f">具身认知 + 沉默包容 + 排雷顾问（3 秒瓦解防备）</text>
+          <text x="138" y="194" font-size="11.5" fill="#6e6e73">推门静音结界 · 端茶点头离开 · 劝客少买 2 样 · 只拍手部微反应与不看镜头的真实瞬间</text>
+
+          <!-- Layer 2: Line -->
+          <rect x="38" y="212" width="604" height="52" rx="10" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2" />
+          <rect x="48" y="222" width="76" height="32" rx="8" fill="#5e5ce6" />
+          <text x="86" y="242" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">线 · 动线</text>
+          <text x="138" y="235" font-size="13" font-weight="700" fill="#1d1d1f">A/B/C 三条生活化动线轮拍（绕过语言抗拒与爱面子）</text>
+          <text x="138" y="254" font-size="11.5" fill="#6e6e73">A 迎客轻体验送客 · B 喝茶聊困惑 0 推销 · C 并排 30 分钟公益手作（触碰比讲理快 10 倍）</text>
+
+          <!-- Layer 3: Plane -->
+          <rect x="38" y="272" width="604" height="52" rx="10" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2" />
+          <rect x="48" y="282" width="76" height="32" rx="8" fill="#1d1d1f" />
+          <text x="86" y="302" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">面 · 场域</text>
+          <text x="138" y="295" font-size="13" font-weight="700" fill="#1d1d1f">第三空间心理脱敏梯度（把“不打扰”做成对手抄不起的制度）</text>
+          <text x="138" y="314" font-size="11.5" fill="#6e6e73">透明门面 → 茶台喘气 → 手作破冰 → 墙角/杯垫无声符号 → 客人自己开口问办卡</text>
+
+          <!-- Layer 4: Volume -->
+          <rect x="38" y="332" width="604" height="52" rx="10" fill="#f0faf2" stroke="#c5e8ce" stroke-width="1.2" />
+          <rect x="48" y="342" width="76" height="32" rx="8" fill="#1e8e3e" />
+          <text x="86" y="362" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">体 · 闭环</text>
+          <text x="138" y="355" font-size="13" font-weight="700" fill="#1e8e3e">公开退路（BYAF）× 暗社交私聊回流 × 允许不成交</text>
+          <text x="138" y="374" font-size="11.5" fill="#424245">0 元安心茶袋 · 1 小时离岗证 · 卸下花钱愧疚感 → 默默转给伴侣/闺蜜 → 没饿也想起来要来</text>
+        </svg>
+        <p class="diagram-caption">
+          3 分钟总纲：核心公理 = <strong>有形承载无形 × 未完成张力 × 允许不成交</strong>。前大半段只让一件真实舒服的事发生，不张嘴背理念，客户自己照见自己后自然成交。
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TOP 10 NUCLEAR INSIGHTS WITH INTERACTIVE TOGGLE -->
+    <section class="section-block" id="top10">
+      <span class="section-label">02 · 108 条灵魂库最反常识 Top 10 核弹</span>
+      <h2>一键切换：水面下核弹真相 ↔ 局内人日常盲区</h2>
+      <p>
+        从 108 条跨学科碰撞中榨出的 10 颗最高杠杆破壁弹。点击上方按钮对照切换，一眼扫清你站在局内最容易踩的 10 个惯性错觉：
+      </p>
+
+      <div class="segment-control" role="group" aria-label="核弹真相与盲区切换">
+        <button type="button" class="segment-btn" data-shell-switch="wx" aria-pressed="true">水面下核弹真相（高维破壁）</button>
+        <button type="button" class="segment-btn" data-shell-switch="x" aria-pressed="false">局内人日常盲区（踩坑死因）</button>
+      </div>
+
+      <div class="bone-grid">
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">01 · 具身认知（Embodied Cognition）</span>
+            <span class="bone-badge bone-badge-blue">神经学底座 · #03</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核弹真相：</strong>不是大脑想通了身体才放松，而是<strong>身体先松下来（端热茶、肩颈舒展、换暖光）</strong>，大脑的防备和固执才跟着瓦解——这就是不讲课先轻体验的物理底层。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>局内盲区：</strong>以为只要把品牌哲学讲透、逻辑说服对方，客人想通了就会买单——结果一开口说服立刻触发心理抗拒（#01），说得越对对方越反着干。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">02 · 微掌控与公开退路（BYAF 法则）</span>
+            <span class="bone-badge bone-badge-red">反杀防备心 · #05/#48</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核弹真相：</strong>把“坐完不买绝不给脸色 / 门口白拿 0 元安心茶袋”做成白纸黑字的公开契约——<strong>退路给得越真、拒绝权保留得越死，成交反倒越快。</strong></p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>局内盲区：</strong>2026 年喊“免费体验”，客户本能以为“进去肯定锁门推销”；不先给明确防推销退路，越喊免费高客单人群跑得越快。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">03 · 沉默包容感：把“不作为”做成壁垒</span>
+            <span class="bone-badge bone-badge-blue">录音 07:58 · #16/#42</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核弹真相：</strong>推销员盯着你不说话是压迫；端完热茶点头退回吧台留你独处是<strong>安全基地</strong>。对手靠提成逼导购业绩，这种“不打扰制度”全城抄不起。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>局内盲区：</strong>以为服务好就是全程热情跟着介绍、怕冷场拼命搭话——对每天电量只剩 3% 的都市人来说，导购盯梢比上班还窒息。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">04 · 心理账户挪移 × 道德许可效应</span>
+            <span class="bone-badge">下行期成交 · #04/#14</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核弹真相：</strong>下行期花在“享乐账户”人极内疚；挪进<strong>「恢复精力好扛事 / 参加有机环保公益局」</strong>账户，先给道德许可，客户立刻心安理得对自己好一点。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>局内盲区：</strong>拿传统“贵妇享受、精致悦己”话术打动人——大环境紧缩时，这只会加重 30–50 岁女性乱花钱的负罪感。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">05 · “并排 30 分钟”与触碰绕过语言防御</span>
+            <span class="bone-badge bone-badge-blue">录音 16:00 · #17/#75</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核弹真相：</strong>面对面讲道理谁都不服（爱面子困局）；<strong>并排低头干完一件带香气的手作或 2 分钟温和手部轻按</strong>，直接走神经通路绕开语言死结，心自己就软了。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>局内盲区：</strong>拍“夫妻冷战怎么办”“亲子沟通 3 招”说教课——直戳羞耻感（#02），高客单人群死也不会转发这种暴露家庭矛盾的视频。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">06 · 手部诚实定律 × 旁观者偷窥视角</span>
+            <span class="bone-badge">电影级实拍 · #57/#62</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核弹真相：</strong>人脸会礼貌假笑，但<strong>手绝不撒谎</strong>（拽衣角、摸完价签缩回手、放松后垂落）；老板店员<strong>绝不看镜头</strong>，让观众像站在窗外偷看见一件真实温暖的事。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>局内盲区：</strong>让老板和客人直视镜头假笑摆拍、背提词器——AI 泛滥时代观众对精修摆拍生理性反胃，肉身微顿和真实动作才是最高溢价。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">07 · 把销售改造成「排雷顾问」（劝退转化）</span>
+            <span class="bone-badge bone-badge-red">信任满格 · #43/#51/#73</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核弹真相：</strong>销售员想卖最贵的；排雷顾问<strong>当场帮客人划掉 2 样买回去会吃灰的货 / 砍掉 2000 块冤枉预算</strong>。主动劝退不适合的人，精准客反而疯狂私信。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>局内盲区：</strong>客人进门就想连带推大套盒、推高客单——在信任赤字时代，越急着卖高价越像割韭菜，一次就把潜在回头客吓跑。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">08 · 审美娱乐消费 vs 决策解困消费</span>
+            <span class="bone-badge">流量真相 · #40/#41</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核弹真相：</strong>20.3 万播的漂亮大片只是<strong>看热闹的审美消费</strong>（看完划走）；9.8 万播解决妈妈“嘴上说不要手却摸袖口”的片子才是<strong>决策解困消费</strong>（直接约店）。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>局内盲区：</strong>只盯播放量和画面好不好看——外包公司的 KPI 是“交片快、甲方看着爽”，不是同城有效到店，不换尺子换十家外包都停在 50 分。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">09 · 防御性懂事人设 × “1 小时离岗证”</span>
+            <span class="bone-badge bone-badge-blue">暗社交核弹 · #07/#08/#84</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核弹真相：</strong>30–50 岁女性全天在当照顾者，最缺的不是再学怎么照顾别人，而是<strong>有 1 小时被允许不当妈、不当老婆、反过来被人稳稳接住</strong>。替她说出口，她会默默转给伴侣。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>局内盲区：</strong>全社会都在卷成长、卷自律、卷变美——你再教她“女人要更努力更懂事”，只会把电量只剩 3% 的她彻底推远。</p>
+        </article>
+
+        <article class="bone-item">
+          <div class="bone-head">
+            <span class="bone-title">10 · 海明威冰山 × 空间无声符号</span>
+            <span class="bone-badge">录音 28:18 · #56/#63</span>
+          </div>
+          <p class="bone-mode" data-mode="wx"><strong>核弹真相：</strong>水面下藏着 7/8 的爱与智慧，镜头只拍水面上的 1/8；把最戳心的 1 句理念写在木牌/杯垫/墙角，<strong>绝不嘴上念出来</strong>，懂的人自己暂停截屏、自己开口问办卡。</p>
+          <p class="bone-mode is-hidden" data-mode="x"><strong>局内盲区：</strong>生怕观众看不懂品牌有多高级，进门就从头背理念、视频里满屏加字幕灌输价值观——把高级感直接降维成推销传单。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 5-ROUND HIGH-DIMENSIONAL QUIZ -->
+    <section class="section-block" id="quiz">
+      <span class="section-label">03 · 3 分钟高维打脸 5 关（等字数零线索）</span>
+      <h2>验一下：你真跳出“传统商家思维”了吗？</h2>
+      <p>
+        每题 3 个选项严格同为 24 字，答案位置随机轮换。选完立刻对照底层心理与商业物种原理：
+      </p>
+      <div class="callout callout-accent" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <span id="quiz-score-summary" style="font-weight:600;font-size:0.9rem;">已完成 0/5 题 · 首答命中 0 题</span>
+        <button type="button" class="btn btn-secondary" id="reset-quizzes-btn" style="padding:0.4rem 0.9rem;min-block-size:2.1rem;font-size:0.82rem;">重置裸考</button>
+      </div>
+
+      <!-- Q1 (Correct: C) -->
+      <article class="quiz-card" data-qid="l2_q1" data-correct="2"
+        data-fb-pass="精准击穿具身认知（#03）× 心理抗拒（#01）！语言说服会瞬间激活防御反射，只有靠热茶、安静与轻体验先让身体松下来，大脑的门才会自己推开。"
+        data-fb-fail="掉进传统说教坑了！不是理念太难懂，更不是先靠促销锁定金。正确选 C：开口说服会触发心理抗拒，必须先靠具身认知让身体松下来。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 1 关 · 具身认知 vs 心理抗拒</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          面对嘴硬“我不需要疗愈、别跟我讲道理”的中高端新客，为什么老师反复强调前大半段严禁张嘴灌理念？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>因为理念太深奥复杂，初次进店的新客很难短时间听明白。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>因为必须先做优惠促销，拿到定金之后再慢慢灌输品牌观。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>因为语言说服会触发心理抗拒，身体先松下来大脑才会松口。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Q2 (Correct: A) -->
+      <article class="quiz-card" data-qid="l2_q2" data-correct="0"
+        data-fb-pass="一眼看穿逆向商业物种的护城河（#42）！全城传统美容院和门店都被导购提成制度锁死，不逼单就发不出工资，所以把“端茶离开不打扰”做成制度，对手根本抄不起。"
+        data-fb-fail="看浅了！端茶离开不是为了省人工，更不是装高冷抬高单价。正确选 A：对手的提成机制决定了他们不敢不推销，你的“不作为”反而是绝对护城河。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 2 关 · 沉默包容感的商业壁垒</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          录音里强调“端完热茶服务员安静离开、绝不盯梢”，为什么这看似简单的动作能成为对手抄不走的壁垒？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>传统门店靠提成驱动导购逼单，把不打扰做成制度抄不起。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>因为这样能大幅减少门店用工人数，直接省下大量人工成本。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>因为安静离开显得门店高冷神秘，方便把体验单价往上拉高。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Q3 (Correct: B) -->
+      <article class="quiz-card" data-qid="l2_q3" data-correct="1"
+        data-fb-pass="吃透了 C 动线的真正杀招（#17/#45/#75）！公益手作既是“不用承认家庭有问题”的体面免责牌，又靠并排动手与温和触碰直接绕过了吵架失灵的语言防御。"
+        data-fb-fail="A 会吸来破坏场域的纯羊毛党，C 是道德绑架式和解。正确选 B：用“并排动手 + 温和触碰”绕开语言抗拒，同时给了爱面子人群零羞耻的体面台阶。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 3 关 · 破解爱面子困局</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          针对夫妻冷战拉不下脸、孩子不让碰的爱面子困局，为什么 C 动线“并排做手作公益局”比上情感课管用十倍？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>公益课价格更低没有门槛，更容易在同城吸引大量免费人群。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>并排动手和温和触碰绕开语言防御，顺带给了体面免责台阶。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>大家在人多的公开场合不好意思发火，被迫互相给对方台阶。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Q4 (Correct: C) -->
+      <article class="quiz-card" data-qid="l2_q4" data-correct="2"
+        data-fb-pass="彻底打通下行期高客单成交开关（#04/#05）！BYAF 微掌控给出真退路清零戒心，同时把消费从“享乐内疚账户”挪进“恢复精力扛事账户”，客户自己就会拍板。"
+        data-fb-fail="A 是老时代焦虑逼单（2026 必反感），B 会加重下行期花冤枉钱的内疚感。正确选 C：公开退路保住掌控感 + 挪移心理账户卸掉愧疚感。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 4 关 · 下行期消除花钱内疚</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          2026 年客户既怕进门被锁死办卡、又内疚乱花钱，哪套组合策略最能让中高端客自然买单复购？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>强调全网最低限时特惠，用稀缺名额逼客户当场做决定锁单。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>反复强调产品原料极度昂贵，帮客户建立尊贵高端的仪式感。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>公开承诺绝不推销并挪进照顾精力账户，退路越真成交越快。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+
+      <!-- Q5 (Correct: B) -->
+      <article class="quiz-card" data-qid="l2_q5" data-correct="1"
+        data-fb-pass="一针见血（#41/#57）！20 万播的大片属于看完划走的审美消费；只有把镜头怼到客人的手部微动作与真实纠结，才属于逼出预约到店的决策解困消费。"
+        data-fb-fail="不是设备不够贵，也不是时长问题。正确选 B：外包拍的是看热闹的审美消费，而转化靠的是抓拍手部微反应与未完成张力的决策解困内容。">
+        <div class="quiz-header">
+          <span class="quiz-num">第 5 关 · 50 分外包死因解剖</span>
+          <span class="quiz-status">待作答</span>
+        </div>
+        <div class="quiz-scenario">
+          为什么外包拍的精修样板片有时播放量不低却几乎 0 到店，而手机抓拍的真实瞬间反而带来最多客资？
+        </div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-idx="0"><span class="opt-key">A</span><span>外包团队设备不够贵灯光不够亮，画面质感没达到电影级别。</span></button>
+          <button type="button" class="quiz-opt" data-idx="1"><span class="opt-key">B</span><span>精修只是看热闹的审美消费，抓拍手部微反应才击中决策痛点。</span></button>
+          <button type="button" class="quiz-opt" data-idx="2"><span class="opt-key">C</span><span>精修片时长偏长节奏偏慢，不符合平台前五秒完播算法规则。</span></button>
+        </div>
+        <div class="quiz-feedback" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <!-- SECTION 4: LIVE REVERSE-SPECIES STORE SANDBOX -->
+    <section class="section-block" id="sandbox">
+      <span class="section-label">04 · 30 秒逆向商业物种沙盘</span>
+      <h2>实战模拟：电量剩 3% 的高客单新客推门进来，如何让她主动问办卡？</h2>
+      <p>
+        场景设定：周三傍晚，一位嘴上说“我就随便看看”的高防备女性推门进店。依次点选 5 个水面下逆向动作，看她的<strong>心理安全度与主动开口值</strong>如何从 18% 飙至 100%：
+      </p>
+
+      <div class="sandbox-box">
+        <div class="trust-bar-wrap">
+          <div class="trust-meta">
+            <strong>客户安全基地感与主动开口值</strong>
+            <span class="trust-score" id="trust-score">18%</span>
+          </div>
+          <div class="trust-track" aria-hidden="true">
+            <div class="trust-fill" id="trust-fill"></div>
+          </div>
+        </div>
+
+        <div class="viewer-thought" id="viewer-thought" aria-live="polite"
+             data-thoughts='["新客内心（18%）：「完了，导购立马迎上来报活动了，赶紧敷衍两句找借口溜走。」","新客内心（36%）：「咦？门一关外面喧嚣全没了，她端完热茶竟然真走开了，没盯着我！」","新客内心（54%）：「还给了张不买也能拿茶包的安心卡，这下坐半小时真不尴尬了。」","新客内心（72%）：「手里搓着草本香锤闻着气味，肩膀不知不觉塌下来了，也没人对我说教。」","新客内心（88%）：「她居然把我想多拿的两样放回去了，说买回去吃灰浪费——这人真不坑我！」","新客内心（100%）：「瞥见杯垫上那句话眼眶微热……主动开口：你们这里平时怎么常来？能办卡吗？」"]'>
+          新客内心（18%）：「完了，导购立马迎上来报活动了，赶紧敷衍两句找借口溜走。」
+        </div>
+
+        <div class="script-stage" aria-label="门店动线对比模拟">
+          <p class="script-line" data-line="s1"
+             data-before="①【门口】导购热情紧跟：“姐你好，今天体验有折扣，我带您逛一圈介绍一下！”"
+             data-after="①【门口·结界+沉默包容】门外喧嚣切门内静音倒茶，端上温茶轻声说“您先歇会儿”后点头退回吧台。">
+            ①【门口】导购热情紧跟：“姐你好，今天体验有折扣，我带您逛一圈介绍一下！”
+          </p>
+          <p class="script-line" data-line="s2"
+             data-before="②【茶台】紧接着递登记表：“姐留个电话吧，我给您测测体质讲讲咱们理念。”"
+             data-after="②【茶台·BYAF真退路】不留电话不追问，顺手递上 0 元安心袋提示：“今天纯坐着发呆，空手走一点没关系。”">
+            ②【茶台】紧接着递登记表：“姐留个电话吧，我给您测测体质讲讲咱们理念。”
+          </p>
+          <p class="script-line" data-line="s3"
+             data-before="③【破冰】坐对面开始分析痛点：“姐你一看就是操心太多，得学会爱自己呀！”"
+             data-after="③【破冰·具身认知】绝不说教，只邀她并排动手敲 98 块草本香锤或闻天然植物香，让身体先于大脑松下来。">
+            ③【破冰】坐对面开始分析痛点：“姐你一看就是操心太多，得学会爱自己呀！”
+          </p>
+          <p class="script-line" data-line="s4"
+             data-before="④【选品】看她摸了两瓶洗护立刻推单：“姐这整套带走最划算，今天最后一天！”"
+             data-after="④【选品·排雷顾问】主动把她多拿的 2 样放回货架：“买回去吃灰你心疼我也过意不去，先拿这 1 样顺手的。”">
+            ④【选品】看她摸了两瓶洗护立刻推单：“姐这整套带走最划算，今天最后一天！”
+          </p>
+          <p class="script-line" data-line="s5"
+             data-before="⑤【收口】结账前拉住背一遍品牌宏大愿景与课程体系，催着扫码进群转发。"
+             data-after="⑤【收口·冰山无声符号】全程未背一句理念，她自己低头瞥见杯垫/墙角短句，离开前主动问：“这里平时怎么常来？”">
+            ⑤【收口】结账前拉住背一遍品牌宏大愿景与课程体系，催着扫码进群转发。
+          </p>
+        </div>
+
+        <div class="cut-buttons">
+          <button type="button" class="cut-btn" data-cut="s1" aria-pressed="false">
+            <span>动作 1：撤掉导购盯梢 → 换「3 秒结界 + 端茶安静离开」</span>
+            <span class="cut-pill">点击切换</span>
+          </button>
+          <button type="button" class="cut-btn" data-cut="s2" aria-pressed="false">
+            <span>动作 2：撤掉留电话问卷 → 换「BYAF 公开退路 + 0 元安心袋」</span>
+            <span class="cut-pill">点击切换</span>
+          </button>
+          <button type="button" class="cut-btn" data-cut="s3" aria-pressed="false">
+            <span>动作 3：撤掉面对面说教 → 换「具身认知 + 并排轻手作」</span>
+            <span class="cut-pill">点击切换</span>
+          </button>
+          <button type="button" class="cut-btn" data-cut="s4" aria-pressed="false">
+            <span>动作 4：撤掉连带推高价 → 换「排雷顾问当场劝退 2 样」</span>
+            <span class="cut-pill">点击切换</span>
+          </button>
+          <button type="button" class="cut-btn" data-cut="s5" aria-pressed="false">
+            <span>动作 5：撤掉嘴上背理念 → 换「墙角/杯垫无声符号留白」</span>
+            <span class="cut-pill">点击切换</span>
+          </button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="apply-all-cuts">一键体验全套逆向物种动线</button>
+          <button type="button" class="btn btn-secondary" id="reset-cuts">退回传统门店对照</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: VOICE EXAM LOOP (MATCHING A3 PREFERENCE!) -->
+    <section class="section-block" id="voice-exam">
+      <span class="section-label">05 · 你的专属闭环：回到对话 60 秒语音通关</span>
+      <h2>眼睛看透了，现在回到对话用 3 句大白话考过关</h2>
+      <p>
+        按你拍板的吸收节奏：<strong>网页 3 分钟看图抓骨 → 回到对话语音口述验真</strong>。直接点下方按钮复制开考口令，或者直接对着聊天框语音答这 3 题，我当场给你按高维标准打分批改：
+      </p>
+
+      <div class="card-white" id="voice-exam-prompts">
+        <ol class="check-list">
+          <li><span class="check-num">1</span><div><strong>【逆向护城河】</strong>如果明天有人问你：“天和里凭什么不怕隔壁装修更好的美容院抄走？”——用大白话 1 句话说出对手因为提成机制<strong>抄不起的那个制度</strong>是什么？</div></li>
+          <li><span class="check-num">2</span><div><strong>【把 A/B/C 变成明天第 1 镜】</strong>不讲道理、不看镜头，只拍<strong>「客人的手 + 一个具体动作」</strong>——明天上午你在店里最想拍哪 1 个 15 秒真实切片？</div></li>
+          <li><span class="check-num">3</span><div><strong>【消除花钱愧疚的退路】</strong>如果一位新客明天推门进来说“我就随便看看”，你会用哪 1 句最自然的话，既给她<strong>百分百真退路（BYAF）</strong>，又把她留下来喝完一杯热茶？</div></li>
+        </ol>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" data-copy-target="voice-exam-prompts">一键复制 3 道语音通关题</button>
+        <a class="btn btn-secondary" href="./cheatsheet-02.html">打开一页核弹速查卡</a>
+      </div>
+    </section>
+
+    <!-- SECTION 6: COLLAPSED ORIGINAL 7 SEEDS DICTIONARY -->
+    <section class="section-block accordion" aria-labelledby="seeds-heading">
+      <span class="section-label">06 · 折叠字典区（平时收起防过载，随查随开）</span>
+      <h2 id="seeds-heading">36 分钟录音 7 颗原声时间戳种子 &amp; 合规死锁</h2>
+      <details>
+        <summary>展开查看：36 分钟录音 7 颗原声时间戳种子（完整坐标）</summary>
+        <div class="details-body">
+          <p><strong>00:24–03:58</strong>：雅思读写短板、代糖餐厅、饺子店类比 → 悟出核心物种目标：<strong>“不只肚子饿要吃，没饿也想起来要来”</strong>。</p>
+          <p><strong>04:20–07:38</strong>：外包停在 50 分雷同模板 → 提出婚嫁道具 1–20 集连载 + 二婚人群渴望祝福 + 人脆弱时不需说教只要陪伴安慰。</p>
+          <p><strong>07:45–08:47</strong>：双盘划界——兄弟店放手支持试跑，核心战场全力打透有机生活馆单店模型。</p>
+          <p><strong>07:58–08:26</strong>：心情不好坐进店里，有人端杯茶后<strong>服务员安静离开留我独处</strong>，或需要时安静陪伴。</p>
+          <p><strong>10:05–14:46</strong>：外卖疲惫与化学洗护反思 → 回归家庭自己做饭做手作，居家自主舒缓（严守合规零医疗词）。</p>
+          <p><strong>16:00–26:15</strong>：爱面子困局（孩子不给碰、夫妻拉不下脸）→ 不讲课，靠公益局动手/轻触碰软化内心；定下 <strong>A 迎客体验送客 / B 喝茶聊困惑 0 推销 / C 公益互动</strong> 三条动线几十秒轮拍。</p>
+          <p><strong>28:18–35:20</strong>：高客单美容课复盘（前大半段不讲产品理念、360 度只为受众着想）→ 理念靠空间标语、文化墙与人的气场自然散发，进门点到为止先轻体验，中高端客自然问办卡。</p>
+        </div>
+      </details>
+      <details>
+        <summary>展开查看：108 条灵魂库 6 大跨学科矿脉地图</summary>
+        <div class="details-body">
+          <p><strong>维度一（#01–#18）</strong>深层心理学与人性暗面（心理抗拒 / 羞耻屏蔽 / 具身认知 / 心理账户 / BYAF / 蔡格尼克效应 / 依恋安全基地）。</p>
+          <p><strong>维度二（#19–#36）</strong>2026 宏观大环境（情绪止损消费 / AI 时代肉身溢价 / 精力破产 / 弱连接安全屋 / 公开示弱红利 / 暗社交碾压点赞）。</p>
+          <p><strong>维度三（#37–#54）</strong>商业物种逆向解剖（宜家效应 / 第三空间 / 心理脱敏梯度 / 不作为壁垒 / 排雷顾问 / 劝退型高转化）。</p>
+          <p><strong>维度四（#55–#72）</strong>人类学仪式与电影叙事（过渡仪式 / 海明威冰山 / 手部诚实定律 / 环境音 ASMR / 偷窥视角 / 门内 3 秒结界）。</p>
+          <p><strong>维度五（#73–#90）</strong>有机生活馆 18 个反常规破壁实拍核弹（劝客少买 2 样 / 0 元安心袋 / 并排 30 分钟 / 全职妈妈 1 小时离岗证 / 店员禁说 3 句话）。</p>
+          <p><strong>维度六（#91–#108）</strong>高客单婚纱 18 个跳出 50 分同质化破壁核弹（看妈妈的手 / 关顶白灯 / 后背拉链 / 20 个老礼数连载）。</p>
+        </div>
+      </details>
+      <details>
+        <summary>展开查看：对外发布 4 条合规一票否决死锁</summary>
+        <div class="details-body">
+          <p>1. 对外<strong>零医疗/治病/心理疾病治疗承诺</strong>；普通手环统一只称<strong>「圆形嵌件」</strong>（禁双芯/芯片/磁体/频率模块）。</p>
+          <p>2. 公域内容只露前台生活馆体感大白话，严禁泄露内部黑话与站外二维码导流。</p>
+          <p>3. 严禁虚构不存在的客户案例，只拍真实进店互动与真实体感。</p>
+          <p>4. 发布后 24 小时内严禁在内部大群拉赞稀释同城精准标签。</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 7: OPTIONAL RECEIPT CARD -->
+    <section class="section-block" id="receipt">
+      <span class="section-label">07 · 行动锚点</span>
+      <h2>生成 Lesson 0002 深悟通关回执</h2>
+      <div class="card-white">
+        <label for="learner-name" style="display:block;font-size:0.85rem;font-weight:600;color:var(--ink-primary);margin-bottom:0.35rem;">执行人称呼</label>
+        <input id="learner-name" class="text-input" type="text" value="" placeholder="输入你的昵称（选填）">
+
+        <label for="tomorrow-action" style="display:block;font-size:0.85rem;font-weight:600;color:var(--ink-primary);margin-bottom:0.35rem;">锁定明天落地动作</label>
+        <select id="tomorrow-action" class="text-input">
+          <option value="立刻回到对话语音答完 3 句通关题，并锁定明天上午 A 动线第 1 镜实拍">回到对话 60 秒语音考过关，并拍下 A 动线第 1 镜</option>
+          <option value="在门店落地「端茶点头退回吧台 + 0 元安心茶袋」真实场景并抓拍 15 秒手部镜头">落地「端茶离开 + 0 元安心袋」并抓拍 15 秒实拍</option>
+          <option value="把最戳心的 1 句短句印成杯垫/墙角木牌，彻底停止进门嘴上背理念">做 1 张杯垫/墙角无声短句牌，彻底停止进门背理念</option>
+        </select>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="gen-receipt-btn"
+                  data-receipt-kicker="LESSON 0002 · 36 分钟高维深悟通关回执"
+                  data-receipt-title1="水面之下建壁垒："
+                  data-receipt-title2="退路越真，成交越快"
+                  data-receipt-motto="痛点是爱需要抵达的位置。先让身体松下来、把不打扰做成制度、把拒绝权还给客人，懂的人自己开口问办卡。"
+                  data-receipt-tags="具身认知 · BYAF退路 · 沉默包容 · 排雷顾问 · 冰山留白">
+            生成苹果极简通关回执图
+          </button>
+          <a class="btn btn-secondary" href="./index.html">回看第 1 课</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      教学工作区：Lesson 0002（高维私人深悟版）· 看完图直接回对话语音开考。
+    </footer>
+  </main>
+
+  <div class="receipt-overlay" id="receipt-overlay" role="dialog" aria-modal="true" aria-label="通关回执图">
+    <div class="receipt-sheet">
+      <img id="receipt-img" alt="Lesson 0002 通关回执图">
+      <p style="font-size:0.85rem;color:var(--ink-muted);margin-bottom:0.85rem;">在手机里<strong>长按上方图片</strong>即可保存或转发留档</p>
+      <button type="button" class="btn btn-secondary" id="close-receipt-btn" style="width:100%;">关闭返回课程</button>
+    </div>
+  </div>
+
+  <script>
+/* ==========================================================================
+   Reusable Interactive Learning Engine (Quiz + Trust Sandbox + Canvas Card)
+   Offline-first, zero dependencies, localStorage progress persistence
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const STORAGE_KEY =
+    (document.body && document.body.getAttribute("data-storage-key")) ||
+    "yuxi_teach_human_soul_v1";
+
+  function loadState() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveState(patch) {
+    try {
+      const next = Object.assign(loadState(), patch);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      return next;
+    } catch {
+      return patch;
+    }
+  }
+
+  function showToast(msg) {
+    let el = document.getElementById("course-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "course-toast";
+      el.className = "toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  // Fallback for hiding compact top-bar when scroll-state query is unsupported
+  if (typeof CSS === "undefined" || !CSS.supports("container-type", "scroll-state")) {
+    const bar = document.querySelector(".top-bar");
+    let lastY = window.scrollY;
+    window.addEventListener(
+      "scroll",
+      () => {
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const y = Math.max(0, Math.min(window.scrollY, maxY));
+        if (y === lastY) return;
+        if (bar) bar.classList.toggle("is-hidden", y > lastY && y > bar.offsetHeight + 12);
+        lastY = y;
+      },
+      { passive: true }
+    );
+  }
+
+  // 1. Segmented Shell Switcher (X Shell vs WeChat Channels Soul)
+  const segButtons = document.querySelectorAll("[data-shell-switch]");
+  if (segButtons.length) {
+    segButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-shell-switch");
+        segButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        document.querySelectorAll(".bone-mode").forEach((el) => {
+          el.classList.toggle("is-hidden", el.getAttribute("data-mode") !== mode);
+        });
+      });
+    });
+  }
+
+  // 2. Progress Bar Computation
+  function updateOverallProgress() {
+    const fill = document.getElementById("overall-progress");
+    if (!fill) return;
+    const state = loadState();
+    const quizCards = document.querySelectorAll(".quiz-card");
+    const cutBtns = document.querySelectorAll(".cut-btn");
+    const total = quizCards.length + cutBtns.length;
+    if (!total) return;
+
+    const answered = Object.keys(state.quizzes || {}).length;
+    const cuts = Object.keys(state.cuts || {}).filter((k) => state.cuts[k]).length;
+    const pct = Math.min(100, Math.round(((answered + cuts) / total) * 100));
+    fill.style.width = pct + "%";
+
+    const scoreEl = document.getElementById("quiz-score-summary");
+    if (scoreEl && quizCards.length) {
+      let correct = 0;
+      quizCards.forEach((card) => {
+        const qid = card.getAttribute("data-qid");
+        const correctIdx = card.getAttribute("data-correct");
+        if (state.quizzes && String(state.quizzes[qid]) === String(correctIdx)) {
+          correct++;
+        }
+      });
+      scoreEl.textContent = `已完成 ${answered}/${quizCards.length} 题 · 首答命中 ${correct} 题`;
+    }
+  }
+
+  // 3. Quiz Engine (Test-first slap feedback, equal-length choices)
+  const quizCards = document.querySelectorAll(".quiz-card");
+  const initialState = loadState();
+
+  function renderQuizResult(card, chosenIdx) {
+    const correctIdx = card.getAttribute("data-correct");
+    const isRight = String(chosenIdx) === String(correctIdx);
+    const opts = card.querySelectorAll(".quiz-opt");
+    const fb = card.querySelector(".quiz-feedback");
+    const status = card.querySelector(".quiz-status");
+
+    opts.forEach((opt) => {
+      const idx = opt.getAttribute("data-idx");
+      opt.disabled = true;
+      opt.classList.remove("is-correct", "is-wrong");
+      if (idx === correctIdx) opt.classList.add("is-correct");
+      if (idx === String(chosenIdx) && !isRight) opt.classList.add("is-wrong");
+    });
+
+    if (fb) {
+      const rightText = card.getAttribute("data-fb-pass") || "";
+      const wrongText = card.getAttribute("data-fb-fail") || "";
+      fb.innerHTML = isRight
+        ? `<strong>命中底层骨头。</strong> ${rightText}`
+        : `<strong>踩坑预警。</strong> ${wrongText}`;
+      fb.className = "quiz-feedback show " + (isRight ? "fb-pass" : "fb-fail");
+    }
+    if (status) {
+      status.textContent = isRight ? "已过关" : "已拆穿盲区";
+      status.style.color = isRight ? "var(--pass-ink)" : "var(--danger-ink)";
+    }
+  }
+
+  quizCards.forEach((card) => {
+    const qid = card.getAttribute("data-qid");
+    if (initialState.quizzes && initialState.quizzes[qid] !== undefined) {
+      renderQuizResult(card, initialState.quizzes[qid]);
+    }
+    card.querySelectorAll(".quiz-opt").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        const chosen = opt.getAttribute("data-idx");
+        const st = loadState();
+        const quizzes = Object.assign({}, st.quizzes || {});
+        quizzes[qid] = chosen;
+        saveState({ quizzes });
+        renderQuizResult(card, chosen);
+        updateOverallProgress();
+      });
+    });
+  });
+
+  const resetQuizBtn = document.getElementById("reset-quizzes-btn");
+  if (resetQuizBtn) {
+    resetQuizBtn.addEventListener("click", () => {
+      saveState({ quizzes: {} });
+      quizCards.forEach((card) => {
+        card.querySelectorAll(".quiz-opt").forEach((opt) => {
+          opt.disabled = false;
+          opt.classList.remove("is-correct", "is-wrong");
+        });
+        const fb = card.querySelector(".quiz-feedback");
+        if (fb) fb.className = "quiz-feedback";
+        const st = card.querySelector(".quiz-status");
+        if (st) {
+          st.textContent = "待作答";
+          st.style.color = "var(--ink-muted)";
+        }
+      });
+      updateOverallProgress();
+      showToast("已重置 5 关考题，可重新裸考");
+    });
+  }
+
+  // 4. 30-Second Live Script Surgery Sandbox
+  const cutBtns = document.querySelectorAll(".cut-btn");
+  const trustFill = document.getElementById("trust-fill");
+  const trustScore = document.getElementById("trust-score");
+  const viewerThought = document.getElementById("viewer-thought");
+
+  const DEFAULT_THOUGHTS = [
+    "观众内心（18%）：「又是一个报店名吹环境的广告，第 2 秒手指已经划走了。」",
+    "观众内心（36%）：「咦，开场直接把客人挑好的货退回去了？先停 3 秒看看发生啥了。」",
+    "观众内心（54%）：「废话砍干净了，点进来就知道是为了怕被套路办卡，有点意思。」",
+    "观众内心（72%）：「哈哈这不就是我吗！我也最怕一坐下喝杯水就被按着推卡。」",
+    "观众内心（88%）：「房租压力和以前硬推客跑光都敢说实话，这老板不是托儿，是实在人。」",
+    "观众内心（100%）：「不买东西也能坐着喝温水！立马转给闺蜜：周末去观音桥这家歇会儿。」"
+  ];
+  let THOUGHTS = DEFAULT_THOUGHTS;
+  if (viewerThought && viewerThought.getAttribute("data-thoughts")) {
+    try {
+      const parsed = JSON.parse(viewerThought.getAttribute("data-thoughts"));
+      if (Array.isArray(parsed) && parsed.length >= 2) THOUGHTS = parsed;
+    } catch {}
+  }
+
+  function refreshSandbox() {
+    if (!cutBtns.length) return;
+    const st = loadState();
+    const cuts = st.cuts || {};
+    let activeCount = 0;
+
+    cutBtns.forEach((btn) => {
+      const key = btn.getAttribute("data-cut");
+      const active = Boolean(cuts[key]);
+      if (active) activeCount++;
+      btn.setAttribute("aria-pressed", String(active));
+      const pill = btn.querySelector(".cut-pill");
+      if (pill) pill.textContent = active ? "已落刀" : "点击动刀";
+
+      const line = document.querySelector(`[data-line="${key}"]`);
+      if (line) {
+        line.textContent = active
+          ? line.getAttribute("data-after")
+          : line.getAttribute("data-before");
+        line.classList.toggle("is-upgraded", active);
+      }
+    });
+
+    const scores = [18, 36, 54, 72, 88, 100];
+    const score = scores[Math.min(activeCount, scores.length - 1)];
+
+    if (trustFill) {
+      trustFill.style.width = score + "%";
+      trustFill.style.background =
+        score >= 88 ? "var(--pass-ink)" : score >= 54 ? "var(--accent)" : "var(--danger-ink)";
+    }
+    if (trustScore) {
+      trustScore.textContent = score + "%";
+      trustScore.className =
+        "trust-score " + (score >= 88 ? "is-high" : score >= 54 ? "is-mid" : "");
+    }
+    if (viewerThought) {
+      viewerThought.textContent = THOUGHTS[Math.min(activeCount, THOUGHTS.length - 1)];
+      viewerThought.className =
+        "viewer-thought " + (score >= 88 ? "is-high" : score >= 54 ? "is-mid" : "");
+    }
+    updateOverallProgress();
+  }
+
+  cutBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-cut");
+      const st = loadState();
+      const cuts = Object.assign({}, st.cuts || {});
+      cuts[key] = !cuts[key];
+      saveState({ cuts });
+      refreshSandbox();
+    });
+  });
+
+  const applyAllCutsBtn = document.getElementById("apply-all-cuts");
+  if (applyAllCutsBtn) {
+    applyAllCutsBtn.addEventListener("click", () => {
+      const cuts = {};
+      cutBtns.forEach((b) => (cuts[b.getAttribute("data-cut")] = true));
+      saveState({ cuts });
+      refreshSandbox();
+      showToast("5 刀全部落定，信任血条满格");
+    });
+  }
+
+  const resetCutsBtn = document.getElementById("reset-cuts");
+  if (resetCutsBtn) {
+    resetCutsBtn.addEventListener("click", () => {
+      saveState({ cuts: {} });
+      refreshSandbox();
+      showToast("已恢复流水账原稿");
+    });
+  }
+
+  // 5. Copy Buttons
+  document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const targetId = btn.getAttribute("data-copy-target");
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const text = el.innerText || el.value || "";
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast("已复制到剪贴板，可直接发微信/开拍");
+      } catch {
+        showToast("请长按上方文字手动复制");
+      }
+    });
+  });
+
+  // 6. Canvas Receipt Generator (1080x1440 Apple Minimalist Card -> <img> for WeChat long-press)
+  const genReceiptBtn = document.getElementById("gen-receipt-btn");
+  const overlay = document.getElementById("receipt-overlay");
+  const closeOverlayBtn = document.getElementById("close-receipt-btn");
+
+  function wrapLines(ctx, text, maxWidth) {
+    const lines = [];
+    let current = "";
+    for (const ch of text) {
+      if (ctx.measureText(current + ch).width > maxWidth) {
+        lines.push(current);
+        current = ch;
+      } else {
+        current += ch;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  if (genReceiptBtn && overlay) {
+    genReceiptBtn.addEventListener("click", () => {
+      const nameInput = document.getElementById("learner-name");
+      const actionSelect = document.getElementById("tomorrow-action");
+      const name = (nameInput && nameInput.value.trim()) || "实拍执行人";
+      const action =
+        (actionSelect && actionSelect.value) || "明天上午在天和里按 4 镜拍单实拍首条 A 动线";
+
+      const st = loadState();
+      const quizDone = Object.keys(st.quizzes || {}).length;
+      const cutDone = Object.keys(st.cuts || {}).filter((k) => st.cuts[k]).length;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1440;
+      const ctx = canvas.getContext("2d");
+
+      // Background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 1080, 1440);
+
+      // Subtle top accent bar
+      const grad = ctx.createLinearGradient(0, 0, 1080, 0);
+      grad.addColorStop(0, "#0071e3");
+      grad.addColorStop(1, "#5e5ce6");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 14);
+
+      const kickerTxt =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-kicker")) ||
+        "LESSON 0001 · 视频号人性骨架通关回执";
+      const title1 =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-title1")) ||
+        "去壳留魂：从广告对手";
+      const title2 =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-title2")) ||
+        "变成观众愿意帮的自己人";
+      const mottoTxt =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-motto")) ||
+        "完美无瑕的商家拒绝参与；唯有先善待人、先露戒心、敢亮真代价的活人，才配让陌生人变成帮你的自己人。";
+      const pillSummary =
+        (genReceiptBtn && genReceiptBtn.getAttribute("data-receipt-tags")) ||
+        "救猫咪 · 拒绝召唤 · 付出代价 · 马梅特3问";
+
+      // Kicker
+      ctx.fillStyle = "#0071e3";
+      ctx.font = '600 28px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(kickerTxt, 84, 128);
+
+      // Title
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = '700 62px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(title1, 84, 224);
+      ctx.fillText(title2, 84, 306);
+
+      // Hairline
+      ctx.strokeStyle = "#e5e5ea";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(84, 366);
+      ctx.lineTo(996, 366);
+      ctx.stroke();
+
+      // Learner & Stats Card
+      ctx.fillStyle = "#f5f5f7";
+      ctx.beginPath();
+      ctx.roundRect(84, 412, 912, 236, 28);
+      ctx.fill();
+
+      ctx.fillStyle = "#6e6e73";
+      ctx.font = '500 28px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("通关执行人", 128, 474);
+      ctx.fillText("实测训练进度", 420, 474);
+
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = '700 44px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(name, 128, 542);
+      ctx.fillStyle = "#1e8e3e";
+      ctx.font = '700 38px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(`打脸考题 ${quizDone}/5 · 推演 ${cutDone}/5`, 420, 540);
+
+      ctx.fillStyle = "#6e6e73";
+      ctx.font = '500 23px "PingFang SC", "Microsoft YaHei", sans-serif';
+      const today = new Date().toISOString().slice(0, 10);
+      ctx.fillText(`完成日期：${today}  |  ${pillSummary}`, 128, 608);
+
+      // Core Motto Block
+      ctx.fillStyle = "#eef5ff";
+      ctx.beginPath();
+      ctx.roundRect(84, 692, 912, 260, 28);
+      ctx.fill();
+
+      ctx.fillStyle = "#0071e3";
+      ctx.font = '700 30px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("已刻进肌肉的 1 句真源", 128, 756);
+
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = '600 38px "PingFang SC", "Microsoft YaHei", sans-serif';
+      const mottoLines = wrapLines(ctx, mottoTxt, 824);
+      mottoLines.forEach((line, i) => ctx.fillText(line, 128, 822 + i * 56));
+
+      // Tomorrow Action Block
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#d2d2d7";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(84, 996, 912, 250, 28);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#1e8e3e";
+      ctx.font = '700 30px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("明天立刻落地的 1 个实拍微动作", 128, 1060);
+
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = '600 38px "PingFang SC", "Microsoft YaHei", sans-serif';
+      const actLines = wrapLines(ctx, action, 824);
+      actLines.forEach((line, i) => ctx.fillText(line, 128, 1128 + i * 56));
+
+      // Footer
+      ctx.fillStyle = "#6e6e73";
+      ctx.font = '500 26px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText("御玺法尔 · 视频号 V6.5 人性参与引擎 · 实拍拿结果", 84, 1360);
+
+      const img = document.getElementById("receipt-img");
+      if (img) img.src = canvas.toDataURL("image/png");
+      const toastEl = document.getElementById("course-toast");
+      if (toastEl) toastEl.classList.remove("show");
+      overlay.classList.add("show");
+    });
+  }
+
+  if (closeOverlayBtn && overlay) {
+    closeOverlayBtn.addEventListener("click", () => overlay.classList.remove("show"));
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.remove("show");
+    });
+  }
+
+  // Init
+  refreshSandbox();
+  updateOverallProgress();
+})();
+
+</script>
+</body>
+</html>
